@@ -1,0 +1,53 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/sections/Header.astro';
+import { siteConfig } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  preloadImage?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+  preloadImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+  </head>
+  <body>
+    <Header
+      brandName={siteConfig.brand.name}
+      brandFirstName={siteConfig.brand.firstName}
+      brandLastName={siteConfig.brand.lastName}
+      brandHref={siteConfig.brand.href}
+      logoSrc={siteConfig.brand.logoSrc}
+      logoAlt={siteConfig.brand.logoAlt}
+      primaryLinks={siteConfig.navigation.primary}
+      ctaLink={siteConfig.navigation.cta}
+      mobileUtilityLinks={siteConfig.navigation.mobileUtility}
+      ariaLabels={siteConfig.navigation.labels}
+    />
+
+    <main>
+      <slot />
+    </main>
+
+    <script>
+      import { initMotion } from '../scripts/motion';
+      initMotion();
+    </script>
+  </body>
+</html>

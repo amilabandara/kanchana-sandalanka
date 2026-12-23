@@ -1,0 +1,69 @@
+export interface NavItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface SiteConfig {
+  brand: {
+    name: string;
+    firstName: string;
+    lastName: string;
+    href: string;
+    logoSrc?: string;
+    logoAlt: string;
+  };
+  seo: {
+    title: string;
+    description: string;
+  };
+  navigation: {
+    primary: NavItem[];
+    cta: NavItem;
+    mobileUtility: NavItem[];
+    labels: {
+      primaryNav: string;
+      mobileDrawer: string;
+      openMenu: string;
+      closeMenu: string;
+    };
+  };
+}
+
+export const siteConfig: SiteConfig = {
+  brand: {
+    name: 'Kanchana Sandalanka',
+    firstName: 'KANCHANA',
+    lastName: 'SANDALANKA',
+    href: '/',
+    logoAlt: 'Kanchana Sandalanka — Sri Lanka National Foil Fencer',
+  },
+  seo: {
+    title: 'Kanchana Sandalanka | Sri Lanka National Foil Fencer & Distance Athlete',
+    description:
+      'Official website of Kanchana Sandalanka — 3x Sri Lanka National Fencing medalist (Gold, Silver, Bronze), Team Sri Lanka international foil fencer, and former distance runner from Badulla.',
+  },
+  navigation: {
+    primary: [
+      { label: 'Biography', href: '/#biography' },
+      { label: 'Medals', href: '/#medals' },
+      { label: 'Fencing Sri Lanka', href: '/fencing-sri-lanka/' },
+      { label: 'Journal', href: '/journal/' },
+      { label: 'Press', href: '/press/' },
+    ],
+    cta: {
+      label: 'Contact',
+      href: '/#contact',
+    },
+    mobileUtility: [
+      { label: 'FIE Profile', href: 'https://fie.org/athletes/69943', external: true },
+      { label: 'Contact & Inquiries', href: '/#contact' },
+    ],
+    labels: {
+      primaryNav: 'Primary navigation',
+      mobileDrawer: 'Mobile navigation',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+    },
+  },
+};

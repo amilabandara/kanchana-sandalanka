@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSequence from '../components/sections/HeroSequence.astro';
+import { heroConfig } from '../data/hero';
+
+const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
+---
+
+<BaseLayout preloadImage={heroFirstFrame}>
+  <HeroSequence {...heroConfig} />
+</BaseLayout>

@@ -1,0 +1,522 @@
+---
+import type { HeroBeat } from '../../data/hero';
+
+export interface Props {
+  sectionId?: string;
+  accessibleH1: string;
+  posterAlt: string;
+  frameCount: number;
+  framePathPrefix: string;
+  frameExtension: string;
+  scrollLabel: string;
+  beats: HeroBeat[];
+}
+
+const {
+  sectionId = 'hero',
+  accessibleH1,
+  posterAlt,
+  frameCount,
+  framePathPrefix,
+  frameExtension,
+  scrollLabel,
+  beats,
+} = Astro.props;
+
+const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
+---
+
+<section
+  id={sectionId}
+  class="hero-sequence"
+  data-hero-sequence
+  data-frame-count={frameCount}
+  data-frame-prefix={framePathPrefix}
+  data-frame-ext={frameExtension}
+>
+  <h1 class="sr-only">{accessibleH1}</h1>
+
+  <div class="hero-sequence__stage">
+    <img
+      src={firstFrameSrc}
+      alt={posterAlt}
+      width="1280"
+      height="720"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-sequence__poster"
+      data-hero-poster
+    />
+
+    <canvas
+      class="hero-sequence__canvas"
+      aria-hidden="true"
+      data-hero-canvas
+    ></canvas>
+
+    <div class="hero-sequence__scrim" aria-hidden="true"></div>
+
+    <div class="container hero-sequence__content">
+      <div class="hero-sequence__beats" aria-live="off">
+        {beats.map((beat, index) => (
+          <div
+            class:list={['hero-sequence__beat', { 'is-initial': index === 0 }]}
+            data-hero-beat
+            data-start={beat.start}
+            data-end={beat.end}
+          >
+            <span class="hero-sequence__kicker">{beat.kicker}</span>
+            <p class="hero-sequence__title">{beat.title}</p>
+            <p class="hero-sequence__subtitle">{beat.subtitle}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hero-sequence__scroll" data-hero-scroll-cue aria-hidden="true">
+        <span class="hero-sequence__scroll-text">{scrollLabel}</span>
+        <span class="hero-sequence__scroll-line"></span>
+      </div>
+    </div>
+
+    <div class="hero-sequence__progress" aria-hidden="true">
+      <span class="hero-sequence__progress-fill" data-hero-progress></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hero-sequence {
+    position: relative;
+    width: 100%;
+    height: var(--hero-runway-height);
+    background-color: var(--color-bg);
+  }
+
+  .hero-sequence__stage {
+    position: sticky;
+    inset-block-start: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background-color: var(--color-bg);
+  }
+
+  .hero-sequence__poster,
+  .hero-sequence__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-sequence__poster {
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+    transition: opacity var(--dur-fast) var(--ease-ui);
+  }
+
+  .hero-sequence__poster.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-sequence__canvas {
+    z-index: 2;
+  }
+
+  .hero-sequence__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 52%,
+        var(--hero-scrim-bottom) 100%
+      ),
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-left) 0%,
+        transparent 55%
+      );
+  }
+
+  .hero-sequence__content {
+    position: relative;
+    z-index: 4;
+    height: 100%;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-block-end: var(--hero-pad-bottom-xl);
+    pointer-events: none;
+  }
+
+  .hero-sequence__beats {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 680px;
+    min-height: 180px;
+  }
+
+  .hero-sequence__beat {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: opacity, transform;
+  }
+
+  .hero-sequence__beat.is-initial {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-sequence__kicker {
+    font-family: var(--font-body);
+    font-size: var(--hero-kicker-size);
+    font-weight: 400;
+    letter-spacing: var(--hero-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    line-height: 1.4;
+  }
+
+  .hero-sequence__title {
+    font-family: var(--font-display);
+    font-size: var(--hero-title-xl);
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--color-fg);
+  }
+
+  .hero-sequence__subtitle {
+    font-family: var(--font-body);
+    font-size: var(--hero-sub-xl);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+    max-width: 46ch;
+  }
+
+  /* Vertical Scroll Indicator (matches ranomi.nl .scroll) */
+  .hero-sequence__scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-fg);
+    transition: opacity var(--dur-fast) var(--ease-ui);
+  }
+
+  .hero-sequence__scroll.is-hidden {
+    opacity: 0;
+  }
+
+  .hero-sequence__scroll-text {
+    font-family: var(--font-body);
+    font-size: var(--hero-scroll-size);
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    line-height: 1.4;
+  }
+
+  .hero-sequence__scroll-line {
+    position: relative;
+    width: 1px;
+    height: var(--hero-scroll-line-height);
+    background-color: var(--color-border);
+    overflow: hidden;
+  }
+
+  .hero-sequence__scroll-line::after {
+    content: '';
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-fg);
+    animation: heroScrollLine 3s var(--ease-ui) infinite;
+  }
+
+  @keyframes heroScrollLine {
+    0% {
+      transform: translateY(0%);
+    }
+    50% {
+      transform: translateY(100%);
+    }
+    100% {
+      transform: translateY(200%);
+    }
+  }
+
+  /* Bottom Accent Hairline Progress */
+  .hero-sequence__progress {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: 2px;
+    z-index: 5;
+    background-color: var(--color-border);
+  }
+
+  .hero-sequence__progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  @media (max-width: 1520px) {
+    .hero-sequence__title {
+      font-size: var(--hero-title-fluid);
+    }
+
+    .hero-sequence__subtitle {
+      font-size: var(--hero-sub-fluid);
+    }
+
+    .hero-sequence__scroll-text {
+      font-size: var(--hero-scroll-size-fluid);
+    }
+  }
+
+  @media (max-width: 834px) {
+    .hero-sequence__title {
+      font-size: var(--hero-title-tablet);
+    }
+
+    .hero-sequence__subtitle {
+      font-size: var(--hero-sub-tablet);
+    }
+
+    .hero-sequence__content {
+      padding-block-end: var(--hero-pad-bottom-mobile);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .hero-sequence__title {
+      font-size: var(--hero-title-mobile);
+    }
+
+    .hero-sequence__subtitle {
+      font-size: var(--hero-sub-mobile);
+    }
+
+    .hero-sequence__scroll-text {
+      font-size: var(--hero-scroll-size-mobile);
+      letter-spacing: 0.3em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-sequence {
+      height: 100svh;
+    }
+
+    .hero-sequence__scroll,
+    .hero-sequence__progress {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger } from '../../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('[data-hero-sequence]');
+  const canvas = section?.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+  const poster = section?.querySelector<HTMLImageElement>('[data-hero-poster]');
+  const progressFill = section?.querySelector<HTMLElement>('[data-hero-progress]');
+  const scrollCue = section?.querySelector<HTMLElement>('[data-hero-scroll-cue]');
+  const beatEls = Array.from(section?.querySelectorAll<HTMLElement>('[data-hero-beat]') ?? []);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const frameCount = Number(section.dataset.frameCount ?? 96);
+    const prefix = section.dataset.framePrefix ?? '/hero-frames/frame-';
+    const ext = section.dataset.frameExtension ?? 'webp';
+
+    const frames: Array<HTMLImageElement | null> = new Array(frameCount).fill(null);
+    let currentFrameIndex = 0;
+    let lastDrawnIndex = -1;
+
+    const frameUrl = (index: number) =>
+      `${prefix}${String(index + 1).padStart(3, '0')}.${ext}`;
+
+    const drawCover = (img: HTMLImageElement) => {
+      if (!ctx || !img.complete || img.naturalWidth === 0) return;
+
+      const cw = canvas.clientWidth;
+      const ch = canvas.clientHeight;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = cw / ch;
+
+      let drawW: number;
+      let drawH: number;
+
+      if (canvasRatio > imgRatio) {
+        drawW = cw;
+        drawH = cw / imgRatio;
+      } else {
+        drawH = ch;
+        drawW = ch * imgRatio;
+      }
+
+      const dx = (cw - drawW) / 2;
+      const dy = (ch - drawH) / 2;
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+    };
+
+    const findNearestLoaded = (targetIndex: number): HTMLImageElement | null => {
+      const exact = frames[targetIndex];
+      if (exact && exact.complete && exact.naturalWidth > 0) return exact;
+
+      for (let offset = 1; offset < frameCount; offset++) {
+        const back = frames[targetIndex - offset];
+        if (back && back.complete && back.naturalWidth > 0) return back;
+        const forward = frames[targetIndex + offset];
+        if (forward && forward.complete && forward.naturalWidth > 0) return forward;
+      }
+      return null;
+    };
+
+    const renderFrame = (index: number, force = false) => {
+      const clamped = Math.max(0, Math.min(frameCount - 1, index));
+      if (!force && clamped === lastDrawnIndex) return;
+
+      const img = findNearestLoaded(clamped);
+      if (img) {
+        drawCover(img);
+        lastDrawnIndex = clamped;
+        poster?.classList.add('is-hidden');
+      }
+    };
+
+    const resizeCanvas = () => {
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = canvas.clientWidth;
+      const ch = canvas.clientHeight;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderFrame(currentFrameIndex, true);
+    };
+
+    const updateBeats = (progress: number) => {
+      beatEls.forEach((el, index) => {
+        const start = Number(el.dataset.start ?? 0);
+        const end = Number(el.dataset.end ?? 1);
+        const fade = 0.055;
+
+        let opacity = 0;
+        let y = 20;
+
+        if (index === 0 && progress <= end) {
+          opacity = progress > end - fade ? Math.max(0, (end - progress) / fade) : 1;
+          y = progress > end - fade ? -18 * (1 - opacity) : 0;
+        } else if (index === beatEls.length - 1 && progress >= start) {
+          opacity = progress < start + fade ? Math.max(0, (progress - start) / fade) : 1;
+          y = progress < start + fade ? 20 * (1 - opacity) : 0;
+        } else if (progress >= start && progress <= end) {
+          if (progress < start + fade) {
+            opacity = (progress - start) / fade;
+            y = 20 * (1 - opacity);
+          } else if (progress > end - fade) {
+            opacity = (end - progress) / fade;
+            y = -18 * (1 - opacity);
+          } else {
+            opacity = 1;
+            y = 0;
+          }
+        }
+
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = `translateY(${y.toFixed(1)}px)`;
+      });
+    };
+
+    // Priority preload: frame 0 first, then every 4th keyframe, then all remaining frames
+    const loadFrame = (index: number) => {
+      if (frames[index]) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (index === currentFrameIndex || lastDrawnIndex === -1) {
+          renderFrame(currentFrameIndex, true);
+        }
+      };
+      img.src = frameUrl(index);
+      frames[index] = img;
+    };
+
+    loadFrame(0);
+    for (let i = 4; i < frameCount; i += 4) loadFrame(i);
+    for (let i = 1; i < frameCount; i++) {
+      if (i % 4 !== 0) loadFrame(i);
+    }
+
+    resizeCanvas();
+    updateBeats(0);
+    window.addEventListener('resize', resizeCanvas);
+
+    const state = { frame: 0 };
+
+    gsap.to(state, {
+      frame: frameCount - 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.65,
+        onUpdate: (self) => {
+          const p = self.progress;
+          currentFrameIndex = Math.round(p * (frameCount - 1));
+          renderFrame(currentFrameIndex);
+          updateBeats(p);
+
+          if (progressFill) {
+            progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
+          }
+          if (scrollCue) {
+            scrollCue.classList.toggle('is-hidden', p > 0.04);
+          }
+        },
+      },
+    });
+  }
+</script>
