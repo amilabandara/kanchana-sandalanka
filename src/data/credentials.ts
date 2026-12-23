@@ -34,6 +34,11 @@ export const credentialsConfig: CredentialsConfig = {
       name: 'Asian & South Asian Fencing Championships',
     },
     {
+      id: 'ryo-fencing-club',
+      code: 'RYO FENCING CLUB',
+      name: 'Current Fencing Club · Sri Lanka',
+    },
+    {
       id: 'colombo-marathon',
       code: 'COLOMBO MARATHON',
       name: '10th Edition · Distance Athletics',
