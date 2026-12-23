@@ -158,9 +158,12 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   .hero-sequence__content {
     position: relative;
     z-index: 4;
+    width: 100%;
+    max-width: none;
     height: 100%;
     align-items: flex-end;
     justify-content: space-between;
+    padding-inline: var(--header-pad-x);
     padding-block-end: var(--hero-pad-bottom-xl);
     pointer-events: none;
   }
@@ -213,7 +216,8 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
     font-size: var(--hero-sub-xl);
     font-weight: 400;
     line-height: 1.4;
-    color: var(--color-fg-muted);
+    color: var(--color-fg);
+    opacity: 0.86;
     max-width: 46ch;
   }
 
@@ -316,6 +320,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
     }
 
     .hero-sequence__content {
+      padding-inline: var(--header-pad-x-mobile);
       padding-block-end: var(--hero-pad-bottom-mobile);
     }
   }
@@ -519,6 +524,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
         scrub: 0.75,
         snap: {
           snapTo: snapPoints,
+          directional: false,
           delay: 0.12,
           duration: { min: 0.25, max: 0.55 },
           ease: 'power2.out',
