@@ -4,119 +4,238 @@ export interface Props {
   eyebrow: string;
   titleLine1: string;
   titleLine2: string;
-  summary?: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 const {
   sectionId = 'achievements-intro',
   eyebrow,
-  titleLine1,
   titleLine2,
-  summary = '28 national-level honors across foil fencing and athletics, alongside international gold at the Colombo Marathon.',
+  imageSrc,
+  imageAlt,
 } = Astro.props;
 ---
 
-<section id={sectionId} class="achievements-banner" data-achievements-banner>
-  <div class="achievements-banner__inner">
-    <div class="achievements-banner__left">
-      <p class="achievements-banner__eyebrow">{eyebrow}</p>
-      <h2 class="achievements-banner__title">
-        <span>{titleLine1}</span>
-        <span>{titleLine2}</span>
-      </h2>
+<section id={sectionId} class="magazine-cover" data-magazine-cover>
+  <div class="magazine-cover__glow" aria-hidden="true"></div>
+
+  <div class="magazine-cover__stage">
+    <p class="magazine-cover__eyebrow">{eyebrow}</p>
+
+    <h2 class="magazine-cover__display" data-mag-text>
+      {titleLine2}
+    </h2>
+
+    <div class="magazine-cover__figure" data-mag-figure>
+      <img
+        src={imageSrc}
+        alt={imageAlt}
+        width="652"
+        height="1400"
+        loading="lazy"
+        decoding="async"
+        class="magazine-cover__cutout"
+      />
     </div>
 
-    <div class="achievements-banner__right">
-      <p class="achievements-banner__summary">{summary}</p>
+    <div class="magazine-cover__footer">
+      <span class="magazine-cover__meta">28 National &middot; 1 International</span>
+      <span class="magazine-cover__meta magazine-cover__meta--accent">Foil Fencing &amp; Athletics</span>
     </div>
   </div>
 </section>
 
 <style>
-  .achievements-banner {
+  .magazine-cover {
     position: relative;
     z-index: 2;
     background-color: var(--color-bg);
     border-top: var(--border-hairline);
-    padding-top: var(--section-gap-xl);
-    padding-bottom: var(--row-gap-xl);
-    box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    padding-top: 96px;
+    padding-bottom: 48px;
+    box-shadow: 0 -48px 96px rgba(0, 0, 0, 0.92);
   }
 
-  .achievements-banner__inner {
+  .magazine-cover__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 42% 52% at 50% 54%,
+        var(--color-accent-soft) 0%,
+        var(--color-surface-dark) 36%,
+        transparent 72%
+      );
+    opacity: 0.45;
+  }
+
+  .magazine-cover__stage {
+    position: relative;
     width: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
     padding-inline: var(--header-pad-x);
+    min-height: 86svh;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
   }
 
-  .achievements-banner__eyebrow {
+  .magazine-cover__eyebrow {
+    position: relative;
+    z-index: 3;
     font-family: var(--font-body);
     font-size: var(--hero-kicker-size);
     font-weight: 400;
     letter-spacing: var(--hero-kicker-tracking);
     text-transform: uppercase;
     color: var(--color-accent);
-    margin-bottom: 16px;
+    margin-bottom: auto;
+    padding-top: 16px;
   }
 
-  .achievements-banner__title {
+  .magazine-cover__display {
+    position: absolute;
+    inset-inline: 0;
+    top: 34%;
+    transform: translateY(-50%);
+    z-index: 1;
     font-family: var(--font-display);
-    font-size: 60px;
+    font-size: clamp(54px, 11.4vw, 198px);
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
+    text-align: center;
     color: var(--color-fg);
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .magazine-cover__figure {
+    position: relative;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: 32px;
+    will-change: transform;
   }
 
-  .achievements-banner__right {
-    max-width: 440px;
+  .magazine-cover__cutout {
+    width: auto;
+    max-width: 100%;
+    height: min(80svh, 780px);
+    object-fit: contain;
+    object-position: bottom center;
+    filter: contrast(1.06) brightness(0.95) saturate(0.94) drop-shadow(0 28px 56px rgba(0, 0, 0, 0.9));
+    -webkit-mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
   }
 
-  .achievements-banner__summary {
+  .magazine-cover__footer {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: var(--border-hairline);
+  }
+
+  .magazine-cover__meta {
     font-family: var(--font-body);
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.45;
+    font-size: var(--hero-kicker-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--color-fg-muted);
   }
 
-  @media (max-width: 1520px) {
-    .achievements-banner {
-      padding-top: var(--section-gap-fluid);
-      padding-bottom: var(--row-gap-fluid);
-    }
-
-    .achievements-banner__title {
-      font-size: 40px;
-    }
+  .magazine-cover__meta--accent {
+    color: var(--color-accent);
   }
 
   @media (max-width: 834px) {
-    .achievements-banner__inner {
-      padding-inline: var(--header-pad-x-mobile);
+    .magazine-cover {
+      padding-top: 72px;
+      padding-bottom: 32px;
     }
 
-    .achievements-banner__summary {
-      font-size: 16px;
+    .magazine-cover__stage {
+      padding-inline: var(--header-pad-x-mobile);
+      min-height: 74svh;
+    }
+
+    .magazine-cover__display {
+      top: 26%;
+      font-size: clamp(44px, 12.2vw, 96px);
+    }
+
+    .magazine-cover__cutout {
+      height: min(62svh, 520px);
     }
   }
 
   @media (max-width: 576px) {
-    .achievements-banner {
-      padding-top: var(--section-gap-mobile);
-      padding-bottom: var(--row-gap-mobile);
+    .magazine-cover__footer {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
     }
+  }
 
-    .achievements-banner__title {
-      font-size: 36px;
+  @media (prefers-reduced-motion: reduce) {
+    .magazine-cover__display,
+    .magazine-cover__figure {
+      transform: none !important;
     }
   }
 </style>
+
+<script>
+  import { gsap } from '../../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('[data-magazine-cover]');
+  const textEl = section?.querySelector<HTMLElement>('[data-mag-text]');
+  const figureEl = section?.querySelector<HTMLElement>('[data-mag-figure]');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && textEl && figureEl && !prefersReducedMotion) {
+    gsap.fromTo(
+      textEl,
+      { yPercent: -35 },
+      {
+        yPercent: -68,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.7,
+        },
+      }
+    );
+
+    gsap.fromTo(
+      figureEl,
+      { y: 70 },
+      {
+        y: -10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom center',
+          scrub: 0.85,
+        },
+      }
+    );
+  }
+</script>
