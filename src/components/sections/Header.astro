@@ -179,6 +179,16 @@ const mobileLinks: NavItem[] = [...primaryLinks, ctaLink];
     z-index: var(--z-header);
     width: 100%;
     background-color: transparent;
+    transition: background var(--dur-fast) var(--ease-ui);
+  }
+
+  .site-header.is-solid {
+    background: linear-gradient(
+      180deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 62%,
+      transparent 100%
+    );
   }
 
   .site-header__container {
@@ -531,9 +541,12 @@ const mobileLinks: NavItem[] = [...primaryLinks, ctaLink];
       if (heroEl) {
         const heroEndY = heroEl.offsetTop + heroEl.offsetHeight - window.innerHeight - 24;
         const inHeroScrub = window.scrollY > SCROLL_THRESHOLD && window.scrollY < heroEndY;
+        const pastHero = window.scrollY >= heroEndY;
         header.classList.toggle('is-scrolled', inHeroScrub);
+        header.classList.toggle('is-solid', pastHero);
       } else {
         header.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD);
+        header.classList.toggle('is-solid', window.scrollY > SCROLL_THRESHOLD);
       }
     };
 

@@ -29,14 +29,16 @@ export const medalsConfig: MedalsConfig = {
   description:
     'Selected national-level fencing and athletics medals alongside international gold at the 10th Colombo Marathon.',
   featuredIds: [
-    'sl-senior-fencing-2025-bronze',
-    'sl-nat-fencing-2012-gold',
     'colombo-marathon-2010-gold',
-    'sl-nat-fencing-2013-silver-1',
+    'sl-nat-fencing-2012-gold',
     'sl-nat-fencing-2012-silver',
-    'sl-nat-fencing-2013-silver-2',
     'mercantile-2012-gold-1',
+    'mercantile-2012-gold-2',
     'mercantile-pewter-1',
+    'mercantile-pewter-2',
+    'sl-nat-fencing-2013-silver-1',
+    'sl-nat-fencing-2013-silver-2',
+    'sl-senior-fencing-2025-bronze',
   ],
   medals: [
     {
