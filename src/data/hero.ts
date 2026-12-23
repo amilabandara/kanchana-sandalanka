@@ -51,7 +51,7 @@ export const heroConfig: HeroConfig = {
     },
     {
       title: 'TOUCH',
-      subtitle: '35+ career medals forged in endurance and precision.',
+      subtitle: '29 career medals forged in endurance and precision.',
       start: 0.91,
       end: 1.0,
     },

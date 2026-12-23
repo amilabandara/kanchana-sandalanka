@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSequence from '../components/sections/HeroSequence.astro';
+import ScrollQuote from '../components/sections/ScrollQuote.astro';
 import { heroConfig } from '../data/hero';
+import { quoteConfig } from '../data/quote';
 
 const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
 ---
 
 <BaseLayout preloadImage={heroFirstFrame}>
   <HeroSequence {...heroConfig} />
+  <ScrollQuote {...quoteConfig} />
 </BaseLayout>

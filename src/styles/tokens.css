@@ -105,6 +105,17 @@
   --hero-scrim-bottom: rgba(0, 0, 0, 0.82);
   --hero-scrim-left: rgba(0, 0, 0, 0.62);
 
+  /* === Scroll-Reveal Quote Tokens === */
+  --quote-font-xl: 46px;
+  --quote-font-fluid: 3vw;
+  --quote-font-tablet: 34px;
+  --quote-font-mobile: 6.5vw;
+  --quote-sig-width-xl: 165px;
+  --quote-sig-width-fluid: 10.8vw;
+  --quote-sig-width-mobile: 90px;
+  --quote-sig-mt-xl: 20px;
+  --quote-sig-mt-fluid: 1.3158vw;
+
   /* === Container & Grid === */
   --container-max: 1520px;
   --container-pad-xl: 160px;

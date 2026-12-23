@@ -1,0 +1,332 @@
+---
+export interface Props {
+  sectionId?: string;
+  quote: string;
+  signatureText?: string;
+  signatureSrc?: string;
+  signatureAlt?: string;
+}
+
+const {
+  sectionId = 'quote',
+  quote,
+  signatureText,
+  signatureSrc,
+  signatureAlt = '',
+} = Astro.props;
+
+// Split into characters preserving spaces as real text nodes (matches ranomi.nl #quote)
+const chars = Array.from(quote);
+---
+
+<section
+  id={sectionId}
+  class="section --quote --horizontal-center"
+  data-scroll-quote
+>
+  <div class="container">
+    <div class="part-12 part-m-12 quote__inner" data-quote-inner>
+      <h2 class="quote__heading" data-quote-heading aria-label={quote}>
+        {chars.map((char) =>
+          char === ' ' ? (
+            ' '
+          ) : (
+            <span class="quote__letter" aria-hidden="true">{char}</span>
+          )
+        )}
+      </h2>
+
+      {signatureSrc ? (
+        <img
+          src={signatureSrc}
+          alt={signatureAlt}
+          class="words__name"
+          data-quote-signature
+          loading="lazy"
+          decoding="async"
+        />
+      ) : signatureText ? (
+        <span
+          class="words__name words__name--text"
+          data-quote-signature
+          aria-label={signatureAlt}
+        >
+          <svg
+            viewBox="0 0 220 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="words__name-svg"
+          >
+            <path
+              d="M18 52 C22 34, 28 16, 32 10 M24 33 C36 24, 48 16, 56 12 M26 32 C34 40, 42 50, 50 56 C56 60, 62 52, 68 42 C72 36, 78 34, 82 40 C84 44, 78 52, 72 52 C68 52, 66 46, 72 40 C78 34, 86 44, 88 52 C92 44, 98 36, 104 38 C108 40, 108 48, 112 52 C118 44, 126 36, 134 38 C130 40, 124 48, 130 52 C136 54, 144 46, 150 32 C154 22, 156 14, 152 16 C148 18, 146 40, 148 52 C152 44, 160 36, 166 40 C170 42, 170 50, 174 52 C180 46, 188 38, 194 42 C196 44, 192 52, 186 52 C182 52, 182 46, 188 42 C194 38, 200 48, 208 46"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16 62 C78 56, 146 54, 204 58"
+              stroke="var(--color-accent)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="sr-only">{signatureText}</span>
+        </span>
+      ) : null}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .section.--quote {
+    position: relative;
+    z-index: 1;
+    background-color: var(--color-bg);
+    margin-top: 0;
+    padding-top: var(--section-gap-xl);
+    padding-bottom: var(--section-gap-xl);
+  }
+
+  .section.--horizontal-center .container {
+    justify-content: center;
+  }
+
+  .quote__inner {
+    text-align: center;
+  }
+
+  .quote__inner > * {
+    opacity: 0;
+    transform: translateY(60px);
+    transition:
+      opacity var(--dur-wave) var(--ease-ui),
+      transform var(--dur-wave) var(--ease-ui);
+  }
+
+  .quote__inner > *:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .quote__inner.-into-view > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .quote__heading {
+    font-family: var(--font-display);
+    font-size: var(--quote-font-xl);
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: none;
+    text-align: center;
+    color: var(--color-fg);
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+
+  .quote__letter {
+    color: var(--color-fg-dim);
+    transition: color var(--dur-fast) var(--ease-ui);
+  }
+
+  .quote__letter.-light + .quote__letter:not(:last-child) {
+    color: var(--color-fg-reveal-mid);
+  }
+
+  .quote__letter.-light,
+  .quote__letter.-light + .quote__letter.-light {
+    color: var(--color-fg);
+  }
+
+  .words__name {
+    display: inline-block;
+    width: var(--quote-sig-width-xl);
+    height: auto;
+    margin-top: var(--quote-sig-mt-xl);
+    color: var(--color-fg);
+    transform: rotate(-5deg) translateX(100%);
+    opacity: 0.3;
+    filter: grayscale(100%) brightness(0.5);
+    transition:
+      opacity var(--dur-wave) var(--ease-ui),
+      filter var(--dur-wave) var(--ease-ui);
+  }
+
+  .quote__inner.-into-view .words__name {
+    opacity: 0.3;
+    transform: rotate(-5deg) translateX(100%);
+  }
+
+  .quote__inner.-into-view .words__name.-visible,
+  .words__name.-visible {
+    opacity: 1;
+    filter: grayscale(0%) brightness(1);
+  }
+
+  .words__name-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1520px) {
+    .section.--quote {
+      padding-top: var(--section-gap-fluid);
+      padding-bottom: var(--section-gap-fluid);
+    }
+
+    .quote__heading {
+      font-size: var(--quote-font-fluid);
+    }
+
+    .words__name {
+      width: var(--quote-sig-width-fluid);
+      margin-top: var(--quote-sig-mt-fluid);
+    }
+  }
+
+  @media (max-width: 834px) {
+    .quote__heading {
+      font-size: var(--quote-font-tablet);
+    }
+
+    .words__name {
+      width: var(--quote-sig-width-mobile);
+      margin-top: var(--quote-sig-mt-xl);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .section.--quote {
+      padding-top: var(--section-gap-mobile);
+      padding-bottom: var(--section-gap-mobile);
+    }
+
+    .quote__heading {
+      font-size: var(--quote-font-mobile);
+    }
+
+    .words__name,
+    .quote__inner.-into-view .words__name {
+      transform: rotate(-5deg) translateX(70%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quote__inner > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .quote__letter {
+      color: var(--color-fg);
+    }
+
+    .words__name,
+    .quote__inner.-into-view .words__name {
+      opacity: 1;
+      filter: none;
+    }
+  }
+</style>
+
+<script>
+  const quoteSection = document.querySelector<HTMLElement>('[data-scroll-quote]');
+  const quoteInner = quoteSection?.querySelector<HTMLElement>('[data-quote-inner]');
+  const heading = quoteSection?.querySelector<HTMLElement>('[data-quote-heading]');
+  const signature = quoteSection?.querySelector<HTMLElement>('[data-quote-signature]');
+  const letters = Array.from(quoteSection?.querySelectorAll<HTMLElement>('.quote__letter') ?? []);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (quoteSection && quoteInner && heading && letters.length > 0) {
+    if (prefersReducedMotion) {
+      quoteInner.classList.add('-into-view');
+      letters.forEach((letter) => letter.classList.add('-light'));
+      signature?.classList.add('-visible');
+    } else {
+      // Entrance observer matching ranomi.nl .-into-view
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              quoteInner.classList.add('-into-view');
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      observer.observe(quoteSection);
+
+      let headingHeight = heading.getBoundingClientRect().height;
+      let rafPending = false;
+
+      const updateReveal = () => {
+        rafPending = false;
+        const vh = window.innerHeight;
+        const bottomOffset = vh * 0.25;
+        const rect = heading.getBoundingClientRect();
+
+        if (rect.top < vh && rect.bottom > 0) {
+          const atPageBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+          const revealedPx = Math.max(0, Math.min(headingHeight, vh - rect.top - bottomOffset));
+          const ratio = atPageBottom
+            ? 1
+            : headingHeight > 0
+              ? Math.min(revealedPx / headingHeight, 1)
+              : 1;
+          const litCount = Math.floor(ratio * letters.length);
+
+          heading.classList.add('-visible');
+          for (let i = 0; i < letters.length; i++) {
+            if (i < litCount) {
+              letters[i].classList.add('-light');
+            } else {
+              letters[i].classList.remove('-light');
+            }
+          }
+
+          if (signature) {
+            const sigRect = signature.getBoundingClientRect();
+            const sigRevealed = vh - sigRect.top - vh * 0.12;
+            signature.classList.toggle('-visible', ratio >= 0.85 || sigRevealed >= sigRect.height * 0.5);
+          }
+        } else if (rect.top >= vh) {
+          heading.classList.remove('-visible');
+          letters.forEach((letter) => letter.classList.remove('-light'));
+          signature?.classList.remove('-visible');
+        }
+      };
+
+      const onScroll = () => {
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(updateReveal);
+        }
+      };
+
+      const onResize = () => {
+        headingHeight = heading.getBoundingClientRect().height;
+        updateReveal();
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      updateReveal();
+    }
+  }
+</script>
