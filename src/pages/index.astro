@@ -2,8 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSequence from '../components/sections/HeroSequence.astro';
 import ScrollQuote from '../components/sections/ScrollQuote.astro';
+import StickyPortrait from '../components/sections/StickyPortrait.astro';
+import AchievementsGrid from '../components/sections/AchievementsGrid.astro';
 import { heroConfig } from '../data/hero';
 import { quoteConfig } from '../data/quote';
+import { portraitConfig } from '../data/portrait';
+import { medalsConfig } from '../data/medals';
 
 const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
 ---
@@ -11,4 +15,6 @@ const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExten
 <BaseLayout preloadImage={heroFirstFrame}>
   <HeroSequence {...heroConfig} />
   <ScrollQuote {...quoteConfig} />
+  <StickyPortrait {...portraitConfig} />
+  <AchievementsGrid sectionId={medalsConfig.sectionId} medals={medalsConfig.medals} />
 </BaseLayout>

@@ -93,8 +93,12 @@ const chars = Array.from(quote);
   }
 
   .section.--quote {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
     background-color: var(--color-bg);
     margin-top: 0;
     padding-top: var(--section-gap-xl);
@@ -278,7 +282,7 @@ const chars = Array.from(quote);
       const updateReveal = () => {
         rafPending = false;
         const vh = window.innerHeight;
-        const bottomOffset = vh * 0.25;
+        const bottomOffset = vh * 0.16;
         const rect = heading.getBoundingClientRect();
 
         if (rect.top < vh && rect.bottom > 0) {

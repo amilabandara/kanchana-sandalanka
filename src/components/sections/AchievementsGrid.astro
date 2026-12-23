@@ -1,0 +1,354 @@
+---
+import type { MedalItem } from '../../data/medals';
+
+export interface Props {
+  sectionId?: string;
+  medals: MedalItem[];
+}
+
+const {
+  sectionId = 'medals',
+  medals,
+} = Astro.props;
+---
+
+<section id={sectionId} class="section achievements" data-achievements aria-label="29-Medal Archive">
+  <div class="achievements__inner">
+    <div class="medal-grid" role="list" data-medal-grid>
+      {medals.map((medal, index) => (
+        <article
+          role="listitem"
+          class:list={['medal-card', { 'is-staggered': index % 2 === 1 }]}
+          data-medal-card
+          data-category={medal.category}
+          data-stagger={index % 2 === 1 ? 'even' : 'odd'}
+        >
+          <div class="medal-card__inner">
+            <div class="medal-card__frame-box">
+              {/* Desktop / Tablet notched hairline border (base + hover cyan overlay) */}
+              <div class="medal-card__svg-wrap is-desktop" aria-hidden="true">
+                <svg
+                  class="medal-card__svg is-base"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 407 411"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M8 .5h390.89a7.5 7.5 0 0 1 7.5 7.5v356.983a7.5 7.5 0 0 1-7.5 7.5H263.329a23.502 23.502 0 0 0-18.375 8.849l-16.499 20.695a22.502 22.502 0 0 1-17.593 8.473H8A7.5 7.5 0 0 1 .5 403V8A7.5 7.5 0 0 1 8 .5Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+                <svg
+                  class="medal-card__svg is-overlay"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 407 411"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+
+              {/* Mobile notched hairline border (wider bottom cutout for 2-col layout) */}
+              <div class="medal-card__svg-wrap is-mobile" aria-hidden="true">
+                <svg
+                  class="medal-card__svg is-base"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 187 188"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+                <svg
+                  class="medal-card__svg is-overlay"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 187 188"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+
+              <div class="medal-card__media">
+                <img
+                  src={medal.image}
+                  alt={medal.alt}
+                  width="640"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                  class="medal-card__img"
+                />
+              </div>
+            </div>
+
+            <div class="medal-card__meta">
+              <h3 class="medal-card__label" title={medal.event}>{medal.title}</h3>
+              <span class="medal-card__year">{medal.year}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .achievements {
+    position: relative;
+    z-index: 3;
+    background-color: var(--color-bg);
+    padding-top: 24px;
+    padding-bottom: var(--section-gap-xl);
+  }
+
+  .achievements__inner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--header-pad-x);
+  }
+
+  /* === Staggered 4-Column Medal Grid (Lando Norris geometry + our tokens) === */
+  .medal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: var(--grid-gutter);
+    padding-bottom: 72px;
+  }
+
+  .medal-card {
+    position: relative;
+    will-change: transform;
+  }
+
+  .medal-card.is-staggered {
+    transform: translate3d(0, 64px, 0);
+  }
+
+  .medal-card__inner {
+    position: relative;
+    width: 100%;
+  }
+
+  .medal-card__frame-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 406.89 / 411;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .medal-card__svg-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .medal-card__svg-wrap.is-mobile {
+    display: none;
+  }
+
+  .medal-card__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .medal-card__svg.is-base {
+    color: var(--color-border);
+    z-index: 2;
+  }
+
+  .medal-card__svg.is-overlay {
+    color: var(--color-accent);
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.65s var(--ease-ui);
+  }
+
+  .medal-card:hover .medal-card__svg.is-overlay {
+    opacity: 1;
+  }
+
+  .medal-card__media {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    height: 72%;
+    margin-bottom: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .medal-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.65s var(--ease-ui);
+    will-change: transform;
+  }
+
+  .medal-card:hover .medal-card__img {
+    transform: scale(1.09);
+  }
+
+  /* Bottom-right cutout label & year */
+  .medal-card__meta {
+    position: absolute;
+    inset: auto 0 0 auto;
+    height: 28px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: 44%;
+    padding-inline-end: 2px;
+  }
+
+  .medal-card__label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .medal-card__year {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1520px) {
+    .achievements {
+      padding-bottom: var(--section-gap-fluid);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .medal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-bottom: 48px;
+    }
+
+    .medal-card.is-staggered {
+      transform: translate3d(0, 40px, 0);
+    }
+  }
+
+  @media (max-width: 834px) {
+    .achievements__inner {
+      padding-inline: var(--header-pad-x-mobile);
+    }
+  }
+
+  @media (max-width: 576px) {
+    .achievements {
+      padding-bottom: var(--section-gap-mobile);
+    }
+
+    .medal-card__svg-wrap.is-desktop {
+      display: none;
+    }
+
+    .medal-card__svg-wrap.is-mobile {
+      display: block;
+    }
+
+    .medal-card.is-staggered {
+      transform: translate3d(0, 28px, 0);
+    }
+
+    .medal-card__meta {
+      height: 20px;
+      gap: 4px;
+      max-width: 65%;
+    }
+
+    .medal-card__label,
+    .medal-card__year {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .medal-card.is-staggered {
+      transform: none;
+    }
+
+    .medal-card:hover .medal-card__img {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('[data-achievements]');
+  const cards = Array.from(section?.querySelectorAll<HTMLElement>('[data-medal-card]') ?? []);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Subtle scroll-scrubbed stagger parallax on even-column cards (mirrors landonorris.com motion)
+  if (section && cards.length > 0 && !prefersReducedMotion) {
+    const evenCards = cards.filter((c) => c.dataset.stagger === 'even');
+    const staggerDistance = window.innerWidth <= 576 ? 28 : window.innerWidth <= 991 ? 40 : 64;
+
+    gsap.fromTo(
+      evenCards,
+      { y: staggerDistance },
+      {
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      }
+    );
+  }
+</script>
