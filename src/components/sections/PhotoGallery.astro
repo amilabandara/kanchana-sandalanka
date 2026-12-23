@@ -1,0 +1,733 @@
+---
+import type { GalleryPhoto } from '../../data/gallery';
+
+export interface Props {
+  sectionId?: string;
+  eyebrow: string;
+  calloutOne: string;
+  calloutTwo: string;
+  photos: GalleryPhoto[];
+}
+
+const {
+  sectionId = 'gallery',
+  eyebrow,
+  calloutOne,
+  calloutTwo,
+  photos,
+} = Astro.props;
+
+const bySlot = (slot: GalleryPhoto['slot']) => photos.find((p) => p.slot === slot);
+const p1 = bySlot('s1');
+const p2 = bySlot('s2');
+const p3 = bySlot('s3');
+const p4 = bySlot('s4');
+const p5 = bySlot('s5');
+const p6 = bySlot('s6');
+const p7 = bySlot('s7');
+const p8 = bySlot('s8');
+---
+
+<section id={sectionId} class="section horiz-gallery" data-horiz-gallery aria-label="Photo Gallery">
+  <div class="horiz-gallery__banner">
+    <h2 class="horiz-gallery__display" data-gallery-display>
+      <span class="horiz-gallery__solid">PHOTO</span>{' '}
+      <span class="horiz-gallery__outline">GALLERY</span>
+    </h2>
+  </div>
+
+  <div class="horiz-gallery__sticky" data-horiz-sticky>
+    {/* Subtle Foil-Blade Trajectory Arcs (scroll-drawn background layer) */}
+    <div class="horiz-gallery__arcs" data-foil-arcs-wrap aria-hidden="true">
+      <svg
+        class="horiz-gallery__arcs-svg"
+        viewBox="0 0 2400 900"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <path
+          class="foil-arc foil-arc--subtle"
+          data-foil-arc
+          d="M -120 680 C 320 520, 620 180, 1140 280 C 1620 370, 1880 640, 2520 340"
+          stroke="currentColor"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+        />
+        <path
+          class="foil-arc foil-arc--accent"
+          data-foil-arc
+          d="M -80 490 C 440 240, 880 620, 1420 420 C 1860 260, 2140 160, 2520 220"
+          stroke="currentColor"
+          stroke-width="1.25"
+          vector-effect="non-scaling-stroke"
+        />
+        <path
+          class="foil-arc foil-arc--subtle"
+          data-foil-arc
+          d="M -140 240 C 360 360, 740 760, 1320 640 C 1820 540, 2060 220, 2540 480"
+          stroke="currentColor"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+        />
+        <path
+          class="foil-arc foil-arc--faint"
+          data-foil-arc
+          d="M 80 820 C 560 660, 960 440, 1540 520 C 1980 580, 2240 440, 2520 140"
+          stroke="currentColor"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+    </div>
+
+    <div class="horiz-gallery__track" data-horiz-track>
+      {/* Column 1: Top-left portrait + Lower-right monochrome archival */}
+      <div class="h-col">
+        {p1 && (
+          <figure class:list={['h-item h-item--1', { 'is-muted': p1.muted }]}>
+            <figcaption class="h-item__caption">{p1.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p1.src} alt={p1.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+        {p2 && (
+          <figure class:list={['h-item h-item--2', { 'is-muted': p2.muted }]}>
+            <figcaption class="h-item__caption">{p2.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p2.src} alt={p2.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer" aria-hidden="true"></div>
+
+      {/* Column 2: Editorial callout at top + Large Hero Photo at bottom */}
+      <div class="h-col h-col--large">
+        <div class="h-callout h-callout--1">
+          <p class="h-callout__eyebrow">{eyebrow}</p>
+          <p class="h-callout__text">{calloutOne}</p>
+        </div>
+
+        {p3 && (
+          <figure class:list={['h-item h-item--3', { 'is-muted': p3.muted }]}>
+            <figcaption class="h-item__caption">{p3.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p3.src} alt={p3.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer" aria-hidden="true"></div>
+
+      {/* Column 3: Upper-left small monochrome + Lower medium portrait */}
+      <div class="h-col">
+        {p4 && (
+          <figure class:list={['h-item h-item--4', { 'is-muted': p4.muted }]}>
+            <figcaption class="h-item__caption">{p4.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p4.src} alt={p4.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+        {p5 && (
+          <figure class:list={['h-item h-item--5', { 'is-muted': p5.muted }]}>
+            <figcaption class="h-item__caption">{p5.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p5.src} alt={p5.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer h-spacer--half" aria-hidden="true"></div>
+
+      {/* Column 4: Bottom-anchored action shot */}
+      <div class="h-col">
+        {p6 && (
+          <figure class:list={['h-item h-item--6', { 'is-muted': p6.muted }]}>
+            <figcaption class="h-item__caption">{p6.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p6.src} alt={p6.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer h-spacer--half" aria-hidden="true"></div>
+
+      {/* Column 5: Upper-anchored small monochrome */}
+      <div class="h-col">
+        {p7 && (
+          <figure class:list={['h-item h-item--7', { 'is-muted': p7.muted }]}>
+            <figcaption class="h-item__caption">{p7.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p7.src} alt={p7.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer h-spacer--half" aria-hidden="true"></div>
+
+      {/* Column 6: Large Hero Photo 2 at top + Closing Callout at bottom */}
+      <div class="h-col h-col--large">
+        {p8 && (
+          <figure class:list={['h-item h-item--8', { 'is-muted': p8.muted }]}>
+            <figcaption class="h-item__caption">{p8.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p8.src} alt={p8.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+
+        <div class="h-callout h-callout--2">
+          <p class="h-callout__text">{calloutTwo}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .horiz-gallery {
+    position: relative;
+    z-index: 3;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .horiz-gallery__banner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--header-pad-x);
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+
+  .horiz-gallery__display {
+    font-family: var(--font-display);
+    font-size: clamp(50px, 10.2vw, 178px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-fg);
+    will-change: transform;
+  }
+
+  .horiz-gallery__solid {
+    color: var(--color-fg);
+  }
+
+  .horiz-gallery__outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.42);
+  }
+
+  .horiz-gallery__sticky {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .horiz-gallery__arcs {
+    position: absolute;
+    inset: 0 -14% 0 0;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .horiz-gallery__arcs-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .foil-arc--subtle {
+    color: rgba(255, 255, 255, 0.08);
+  }
+
+  .foil-arc--faint {
+    color: rgba(255, 255, 255, 0.045);
+  }
+
+  .foil-arc--accent {
+    color: var(--color-accent);
+    opacity: 0.22;
+  }
+
+  .horiz-gallery__track {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    height: 100%;
+    padding-left: 12vw;
+    padding-right: 14vw;
+    padding-top: 11vh;
+    padding-bottom: 5vh;
+    will-change: transform;
+  }
+
+  .h-col {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  .h-spacer {
+    width: 24vh;
+    flex: none;
+  }
+
+  .h-spacer--half {
+    width: 12vh;
+  }
+
+  .h-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: none;
+  }
+
+  .h-item__caption {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-ui);
+  }
+
+  .h-item:hover .h-item__caption {
+    color: var(--color-accent);
+  }
+
+  /* Sharp editorial framing (0px border-radius matching landonorris.com horizontal track) */
+  .h-item__img-wrap {
+    position: relative;
+    overflow: clip;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-surface-elevated);
+    transition: transform 0.65s var(--ease-ui);
+    will-change: transform;
+  }
+
+  .h-item:hover .h-item__img-wrap {
+    transform: translateY(-6px);
+  }
+
+  /* Oversized inner image for smooth horizontal window parallax */
+  .h-item__img {
+    width: calc(100% + 56px);
+    height: calc(100% + 56px);
+    max-width: none;
+    object-fit: cover;
+    object-position: center 10%;
+    flex: none;
+    display: block;
+    pointer-events: none;
+    transition:
+      transform 0.75s var(--ease-ui),
+      filter 0.7s var(--ease-ui),
+      opacity 0.7s var(--ease-ui);
+    will-change: transform, filter, opacity;
+  }
+
+  .h-item.is-muted .h-item__img {
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.52;
+  }
+
+  .h-item:hover .h-item__img {
+    scale: 1.05;
+  }
+
+  .h-item.is-muted:hover .h-item__img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+  }
+
+  /* === Scattered vh-based Editorial Proportions (from landonorris.com DOM) === */
+  .h-item--1 .h-item__img-wrap {
+    width: 27vh;
+    height: 33vh;
+  }
+
+  .h-item--2 {
+    margin-top: auto;
+    margin-bottom: 8vh;
+    left: 14vh;
+  }
+
+  .h-item--2 .h-item__img-wrap {
+    width: 27vh;
+    height: 27vh;
+  }
+
+  .h-item--3 {
+    margin-top: auto;
+  }
+
+  .h-item--3 .h-item__img-wrap {
+    width: 64vh;
+    height: 55vh;
+  }
+
+  .h-item--4 {
+    left: -10vh;
+  }
+
+  .h-item--4 .h-item__img-wrap {
+    width: 22vh;
+    height: 21vh;
+  }
+
+  .h-item--5 {
+    margin-top: auto;
+    margin-bottom: 7vh;
+  }
+
+  .h-item--5 .h-item__img-wrap {
+    width: 31vh;
+    height: 30vh;
+  }
+
+  .h-item--6 {
+    margin-top: auto;
+    margin-bottom: 2vh;
+  }
+
+  .h-item--6 .h-item__img-wrap {
+    width: 24vh;
+    height: 28vh;
+  }
+
+  .h-item--7 {
+    margin-top: 8vh;
+    margin-bottom: auto;
+  }
+
+  .h-item--7 .h-item__img-wrap {
+    width: 22vh;
+    height: 22vh;
+  }
+
+  .h-item--8 {
+    margin-top: 1vh;
+  }
+
+  .h-item--8 .h-item__img-wrap {
+    width: 60vh;
+    height: 52vh;
+  }
+
+  /* Inline Editorial Callouts (matching landonorris.com Callout 1 & Callout 2) */
+  .h-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .h-callout--1 {
+    max-width: 340px;
+    margin-top: 1vh;
+  }
+
+  .h-callout--2 {
+    max-width: 440px;
+    margin-top: auto;
+    margin-bottom: 3vh;
+  }
+
+  .h-callout__eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--hero-kicker-size);
+    letter-spacing: var(--hero-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .h-callout__text {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.38;
+    color: var(--color-fg);
+  }
+
+  @media (max-width: 1520px) {
+    .horiz-gallery__banner {
+      padding-top: 6vw;
+    }
+  }
+
+  /* === Tablet & Mobile (<= 991px): Staggered Vertical Editorial Flow === */
+  @media (max-width: 991px) {
+    .horiz-gallery {
+      padding-block: var(--section-gap-mobile);
+    }
+
+    .horiz-gallery__banner {
+      padding-inline: var(--header-pad-x-mobile);
+      padding-top: 0;
+      padding-bottom: 40px;
+    }
+
+    .horiz-gallery__display {
+      font-size: clamp(40px, 11.5vw, 92px);
+    }
+
+    .horiz-gallery__outline {
+      -webkit-text-stroke-width: 1px;
+    }
+
+    .horiz-gallery__sticky {
+      height: auto;
+      overflow: visible;
+    }
+
+    .horiz-gallery__track {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      padding: 0 var(--header-pad-x-mobile);
+      gap: 48px;
+    }
+
+    .h-col {
+      width: 100%;
+      height: auto;
+      gap: 48px;
+    }
+
+    .h-col--large {
+      gap: 28px;
+    }
+
+    .h-spacer {
+      display: none;
+    }
+
+    .h-item--1,
+    .h-item--2,
+    .h-item--3,
+    .h-item--4,
+    .h-item--5,
+    .h-item--6,
+    .h-item--7,
+    .h-item--8 {
+      margin: 0;
+      left: 0;
+    }
+
+    .h-item--2,
+    .h-item--4,
+    .h-item--7 {
+      margin-left: auto;
+    }
+
+    .h-item--1 .h-item__img-wrap {
+      width: 62vw;
+      height: 76vw;
+    }
+
+    .h-item--2 .h-item__img-wrap,
+    .h-item--4 .h-item__img-wrap,
+    .h-item--7 .h-item__img-wrap {
+      width: 52vw;
+      height: 52vw;
+    }
+
+    .h-item--3 .h-item__img-wrap,
+    .h-item--8 .h-item__img-wrap {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .h-item--5 .h-item__img-wrap,
+    .h-item--6 .h-item__img-wrap {
+      width: 68vw;
+      height: 72vw;
+    }
+
+    .h-item__img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .h-callout--1,
+    .h-callout--2 {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .h-callout__text {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .horiz-gallery__sticky {
+      height: auto;
+      overflow-x: auto;
+    }
+
+    .h-item__img {
+      width: 100%;
+      height: 100%;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('[data-horiz-gallery]');
+  const stickyEl = section?.querySelector<HTMLElement>('[data-horiz-sticky]');
+  const track = section?.querySelector<HTMLElement>('[data-horiz-track]');
+  const displayTitle = section?.querySelector<HTMLElement>('[data-gallery-display]');
+  const arcsWrap = section?.querySelector<HTMLElement>('[data-foil-arcs-wrap]');
+  const foilArcs = Array.from(section?.querySelectorAll<SVGPathElement>('[data-foil-arc]') ?? []);
+  const parallaxWraps = Array.from(section?.querySelectorAll<HTMLElement>('[data-h-parallax]') ?? []);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = window.innerWidth > 991;
+
+  // Prepare SVG path lengths for scroll-driven foil-arc drawing
+  if (foilArcs.length > 0 && !prefersReducedMotion) {
+    foilArcs.forEach((path) => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = `${len}`;
+      path.style.strokeDashoffset = `${len * 0.72}`;
+    });
+  }
+
+  if (section && displayTitle && !prefersReducedMotion) {
+    gsap.fromTo(
+      displayTitle,
+      { x: isDesktop ? -24 : 0, y: 30 },
+      {
+        x: isDesktop ? 24 : 0,
+        y: -20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: displayTitle,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.7,
+        },
+      }
+    );
+  }
+
+  if (section && stickyEl && track && isDesktop && !prefersReducedMotion) {
+    const getScrollDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+
+    // 1. Pinned vertical-to-horizontal track scrub (exact landonorris.com mechanic)
+    const horizontalTween = gsap.to(track, {
+      x: () => -getScrollDistance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: stickyEl,
+        start: 'top top',
+        end: () => `+=${getScrollDistance()}`,
+        pin: true,
+        scrub: 0.85,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    // 1b. Scroll-drawn foil-blade trajectory arcs drifting behind the track at 0.3x speed
+    if (arcsWrap) {
+      gsap.to(arcsWrap, {
+        xPercent: -10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stickyEl,
+          start: 'top bottom',
+          end: () => `+=${getScrollDistance() + window.innerHeight}`,
+          scrub: 1.1,
+        },
+      });
+    }
+
+    if (foilArcs.length > 0) {
+      gsap.to(foilArcs, {
+        strokeDashoffset: 0,
+        stagger: 0.08,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stickyEl,
+          start: 'top 80%',
+          end: () => `+=${getScrollDistance() + window.innerHeight * 0.4}`,
+          scrub: 1.1,
+        },
+      });
+    }
+
+    // 2. Per-image inner horizontal window parallax as each photo travels across the viewport
+    parallaxWraps.forEach((wrap) => {
+      const img = wrap.querySelector<HTMLImageElement>('.h-item__img');
+      if (!img) return;
+
+      gsap.fromTo(
+        img,
+        { x: 26 },
+        {
+          x: -26,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrap,
+            containerAnimation: horizontalTween,
+            start: 'left right',
+            end: 'right left',
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    // 3. Subtle mouse-reactive drift on the background foil-blade SVG arcs
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const arcsSvg = section.querySelector<SVGSVGElement>('.horiz-gallery__arcs-svg');
+    if (hasFinePointer && arcsSvg) {
+      const moveX = gsap.quickTo(arcsSvg, 'x', { duration: 0.9, ease: 'power3.out' });
+      const moveY = gsap.quickTo(arcsSvg, 'y', { duration: 0.9, ease: 'power3.out' });
+
+      stickyEl.addEventListener('pointermove', (e: PointerEvent) => {
+        const rect = stickyEl.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        moveX(nx * -28);
+        moveY(ny * -18);
+      });
+
+      stickyEl.addEventListener('pointerleave', () => {
+        moveX(0);
+        moveY(0);
+      });
+    }
+  }
+</script>

@@ -251,29 +251,30 @@ const {
   if (section && backText && frontText && figureEl && !prefersReducedMotion) {
     const isMobile = window.innerWidth <= 834;
 
-    // Layers 1 & 3 (Synced back solid + front hairline stroke): fast upward glide + subtle scale
+    // Layers 1 & 3 (Synced back solid + front hairline stroke): refined upward glide + subtle horizontal drift
     gsap.fromTo(
       [backText, frontText],
-      { yPercent: isMobile ? -20 : -15, scale: 0.92 },
+      { y: isMobile ? 45 : 95, x: isMobile ? 0 : -14, scale: 0.94 },
       {
-        yPercent: isMobile ? -65 : -82,
-        scale: 1.06,
+        y: isMobile ? -60 : -130,
+        x: isMobile ? 0 : 12,
+        scale: 1.05,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 0.65,
+          scrub: 0.7,
         },
       }
     );
 
-    // Layer 2 (Cutout foreground): heavier rise + scale-in crossing the typography
+    // Layer 2 (Cutout foreground): gentler rise + subtle scale-in for clear, balanced 3D depth
     gsap.fromTo(
       figureEl,
-      { y: isMobile ? 55 : 130, scale: 0.92 },
+      { y: isMobile ? 30 : 65, scale: 0.95 },
       {
-        y: isMobile ? -10 : -24,
+        y: isMobile ? -15 : -35,
         scale: 1.03,
         ease: 'none',
         scrollTrigger: {
@@ -285,37 +286,20 @@ const {
       }
     );
 
-    if (eyebrowEl) {
-      gsap.fromTo(
-        eyebrowEl,
-        { y: 24, opacity: 0.4 },
-        {
-          y: -18,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'center center',
-            scrub: 0.6,
-          },
-        }
-      );
-    }
-
     if (glowEl) {
       gsap.fromTo(
         glowEl,
-        { scale: 0.82, opacity: 0.35 },
+        { y: 20, scale: 0.84, opacity: 0.38 },
         {
-          scale: 1.18,
-          opacity: 0.85,
+          y: -25,
+          scale: 1.15,
+          opacity: 0.82,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.9,
+            scrub: 0.85,
           },
         }
       );

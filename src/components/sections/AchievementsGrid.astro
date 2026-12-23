@@ -117,7 +117,7 @@ const eras: HighlightEra[] = orderedYears
     z-index: 3;
     background-color: var(--color-bg);
     padding-top: var(--section-gap-xl);
-    padding-bottom: var(--section-gap-xl);
+    padding-bottom: 96px;
   }
 
   .highlights {
@@ -128,11 +128,11 @@ const eras: HighlightEra[] = orderedYears
   .highlight {
     position: relative;
     padding-left: 120px;
-    padding-bottom: 220px;
+    padding-bottom: 240px;
   }
 
   .highlight:last-child {
-    padding-bottom: 120px;
+    padding-bottom: 64px;
   }
 
   /* Continuous 1px vertical white rail (exact ranomi.nl/highlights spec) */
@@ -147,7 +147,7 @@ const eras: HighlightEra[] = orderedYears
   }
 
   .highlight:last-child::before {
-    height: 300px;
+    height: 220px;
     background: linear-gradient(to bottom, var(--color-fg), transparent);
   }
 
@@ -166,7 +166,7 @@ const eras: HighlightEra[] = orderedYears
   /* Sticky vertical rotated year riding alongside the rail */
   .highlight__year {
     position: sticky;
-    top: 50%;
+    top: 44%;
     left: 0;
     display: block;
     height: 0;
@@ -180,7 +180,7 @@ const eras: HighlightEra[] = orderedYears
 
   .highlight__year span {
     display: block;
-    transform: rotate(-90deg);
+    transform: rotate(-90deg) translateX(28px);
     transform-origin: left bottom;
     margin-left: -120px;
   }
@@ -385,7 +385,7 @@ const eras: HighlightEra[] = orderedYears
   @media (max-width: 1520px) {
     .highlights-section {
       padding-top: var(--section-gap-fluid);
-      padding-bottom: var(--section-gap-fluid);
+      padding-bottom: 6vw;
     }
 
     .highlight {

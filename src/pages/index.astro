@@ -4,10 +4,12 @@ import HeroSequence from '../components/sections/HeroSequence.astro';
 import ScrollQuote from '../components/sections/ScrollQuote.astro';
 import StickyPortrait from '../components/sections/StickyPortrait.astro';
 import AchievementsGrid from '../components/sections/AchievementsGrid.astro';
+import PhotoGallery from '../components/sections/PhotoGallery.astro';
 import { heroConfig } from '../data/hero';
 import { quoteConfig } from '../data/quote';
 import { portraitConfig } from '../data/portrait';
 import { medalsConfig } from '../data/medals';
+import { galleryConfig } from '../data/gallery';
 
 const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
 const featuredMedals = medalsConfig.featuredIds
@@ -20,4 +22,5 @@ const featuredMedals = medalsConfig.featuredIds
   <ScrollQuote {...quoteConfig} />
   <StickyPortrait {...portraitConfig} />
   <AchievementsGrid sectionId={medalsConfig.sectionId} medals={featuredMedals} />
+  <PhotoGallery {...galleryConfig} />
 </BaseLayout>
