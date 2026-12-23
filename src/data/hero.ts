@@ -1,5 +1,4 @@
 export interface HeroBeat {
-  kicker: string;
   title: string;
   subtitle: string;
   start: number;
@@ -27,38 +26,33 @@ export const heroConfig: HeroConfig = {
   scrollLabel: 'SCROLL',
   beats: [
     {
-      kicker: '01 / 05 — SRI LANKA FOIL',
       title: 'KANCHANA',
-      subtitle: 'Stillness before the steel moves.',
+      subtitle: 'Sri Lanka National Team Fencer',
       start: 0.0,
-      end: 0.14,
+      end: 0.36,
     },
     {
-      kicker: '02 / 05 — ARMOR',
       title: 'EN GARDE',
-      subtitle: '3× Sri Lanka National Fencing medalist.',
-      start: 0.16,
-      end: 0.42,
+      subtitle: '3× Sri Lanka National Fencing Medalist',
+      start: 0.38,
+      end: 0.58,
     },
     {
-      kicker: '03 / 05 — THE PISTE',
-      title: 'PRÊTE',
-      subtitle: "From Badulla's distance tracks to the international piste.",
-      start: 0.44,
-      end: 0.7,
+      title: 'PRÊTS',
+      subtitle: 'From marathon to international piste.',
+      start: 0.6,
+      end: 0.74,
     },
     {
-      kicker: '04 / 05 — STRIKE',
       title: 'ALLEZ',
       subtitle: 'Team Sri Lanka — Asian & South Asian Fencing Championships.',
-      start: 0.72,
-      end: 0.87,
+      start: 0.76,
+      end: 0.89,
     },
     {
-      kicker: '05 / 05 — VALID TOUCH',
       title: 'TOUCH',
-      subtitle: '29 career medals forged in endurance and precision.',
-      start: 0.89,
+      subtitle: '35+ career medals forged in endurance and precision.',
+      start: 0.91,
       end: 1.0,
     },
   ],

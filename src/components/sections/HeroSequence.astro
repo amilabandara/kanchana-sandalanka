@@ -65,7 +65,6 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
             data-start={beat.start}
             data-end={beat.end}
           >
-            <span class="hero-sequence__kicker">{beat.kicker}</span>
             <p class="hero-sequence__title">{beat.title}</p>
             <p class="hero-sequence__subtitle">{beat.subtitle}</p>
           </div>
@@ -169,7 +168,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   .hero-sequence__beats {
     position: relative;
     flex: 1 1 auto;
-    max-width: 680px;
+    max-width: 1120px;
     min-height: 180px;
   }
 
@@ -440,7 +439,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       beatEls.forEach((el, index) => {
         const start = Number(el.dataset.start ?? 0);
         const end = Number(el.dataset.end ?? 1);
-        const fade = 0.055;
+        const fade = 0.04;
 
         let opacity = 0;
         let y = 20;
@@ -475,6 +474,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
+        img.decode?.().catch(() => {});
         if (index === currentFrameIndex || lastDrawnIndex === -1) {
           renderFrame(currentFrameIndex, true);
         }
@@ -494,27 +494,34 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
     window.addEventListener('resize', resizeCanvas);
 
     const state = { frame: 0 };
+    const snapPoints = [0, 0.48, 0.67, 0.825, 1];
 
     gsap.to(state, {
       frame: frameCount - 1,
       ease: 'none',
+      onUpdate: () => {
+        const smoothProgress = state.frame / (frameCount - 1);
+        currentFrameIndex = Math.round(state.frame);
+        renderFrame(currentFrameIndex);
+        updateBeats(smoothProgress);
+
+        if (progressFill) {
+          progressFill.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
+        }
+        if (scrollCue) {
+          scrollCue.classList.toggle('is-hidden', smoothProgress > 0.04);
+        }
+      },
       scrollTrigger: {
         trigger: section,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.65,
-        onUpdate: (self) => {
-          const p = self.progress;
-          currentFrameIndex = Math.round(p * (frameCount - 1));
-          renderFrame(currentFrameIndex);
-          updateBeats(p);
-
-          if (progressFill) {
-            progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
-          }
-          if (scrollCue) {
-            scrollCue.classList.toggle('is-hidden', p > 0.04);
-          }
+        scrub: 0.75,
+        snap: {
+          snapTo: snapPoints,
+          delay: 0.12,
+          duration: { min: 0.25, max: 0.55 },
+          ease: 'power2.out',
         },
       },
     });
