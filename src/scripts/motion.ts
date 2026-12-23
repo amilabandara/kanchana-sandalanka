@@ -40,6 +40,68 @@ export function initMotion(): { gsap: typeof gsap; ScrollTrigger: typeof ScrollT
 	lenisInstance = lenis;
 	tickerCallback = onTick;
 
+	// Smooth scroll for same-page hash anchors & brand home link via Lenis
+	const scrollToHash = (hash: string, pushHistory = true) => {
+		if (hash === '#hero' || hash === '#top') {
+			lenis.scrollTo(0, { duration: 1.4 });
+			if (pushHistory) history.pushState(null, '', '#hero');
+			return;
+		}
+
+		const dest = document.querySelector<HTMLElement>(hash);
+		if (!dest) return;
+
+		const headerEl = document.querySelector<HTMLElement>('[data-site-header]');
+		const headerOffset =
+			hash === '#gallery' ? 0 : -Math.round((headerEl?.getBoundingClientRect().height ?? 88) * 0.65);
+
+		// Wait one frame in case mobile drawer just unlocked body overflow
+		requestAnimationFrame(() => {
+			lenis.scrollTo(dest, { offset: headerOffset, duration: 1.4 });
+			if (pushHistory) history.pushState(null, '', hash);
+		});
+	};
+
+	document.addEventListener('click', (event) => {
+		const target = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href]');
+		if (!target) return;
+
+		const rawHref = target.getAttribute('href') ?? '';
+
+		// Clicking brand home link while already on "/" glides cleanly to top
+		if (rawHref === '/' && window.location.pathname === '/') {
+			event.preventDefault();
+			scrollToHash('#hero', false);
+			return;
+		}
+
+		if (!rawHref.startsWith('#') && !rawHref.startsWith('/#')) return;
+		if (rawHref.startsWith('/#') && window.location.pathname !== '/') return;
+
+		const hash = rawHref.slice(rawHref.indexOf('#'));
+		if (hash.length <= 1) return;
+
+		const dest = document.querySelector<HTMLElement>(hash);
+		if (!dest) return;
+
+		event.preventDefault();
+		scrollToHash(hash, true);
+	});
+
+	// Refresh ScrollTrigger measurements once fonts and images finish loading (critical after pinned sections)
+	const refreshTriggers = () => {
+		ScrollTrigger.refresh();
+		if (window.location.hash && window.location.hash.length > 1) {
+			scrollToHash(window.location.hash, false);
+		}
+	};
+	if (document.readyState === 'complete') {
+		refreshTriggers();
+	} else {
+		window.addEventListener('load', refreshTriggers, { once: true });
+	}
+	document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+
 	return { gsap, ScrollTrigger, lenis };
 }
 

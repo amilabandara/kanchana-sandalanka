@@ -1,0 +1,331 @@
+---
+import type { FooterColumn } from '../../data/footer';
+
+export interface Props {
+  contactNote: string;
+  columns: FooterColumn[];
+  copyright: string;
+  wordmarkTop: string;
+  wordmarkBottom: string;
+}
+
+const {
+  contactNote,
+  columns,
+  copyright,
+  wordmarkTop,
+  wordmarkBottom,
+} = Astro.props;
+---
+
+<footer class="footer" data-site-footer>
+  <div class="container footer__grid">
+    {columns.map((col) => (
+      <div class="part-2 part-m-3 part-s-6 footer__col">
+        <p class="footer__heading">{col.heading}</p>
+        <ul class="footer__list" role="list">
+          {col.links.map((link) => (
+            <li class="footer__item">
+              <a
+                href={link.href}
+                class="footer__link"
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <div class="part-4 footer__spacer" aria-hidden="true"></div>
+
+    <div class="part-2 part-m-3 part-s-12 footer__meta">
+      <p class="footer__note">{contactNote}</p>
+      <p class="footer__copy">{copyright}</p>
+    </div>
+  </div>
+
+  {/* Full-width giant wordmark SVG + 4 animated accent strips (ranomi.nl footer) */}
+  <div class="footer__brand" data-footer-brand>
+    <div class="footer__wordmark-wrap" aria-hidden="true">
+      <svg
+        class="footer__wordmark"
+        viewBox="0 0 1520 270"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMax meet"
+      >
+        <text
+          x="760"
+          y="112"
+          text-anchor="middle"
+          class="footer__wordmark-text footer__wordmark-text--top"
+        >
+          {wordmarkTop}
+        </text>
+        <text
+          x="760"
+          y="250"
+          text-anchor="middle"
+          class="footer__wordmark-text footer__wordmark-text--bottom"
+        >
+          {wordmarkBottom}
+        </text>
+      </svg>
+    </div>
+
+    <div class="footer__strips" aria-hidden="true">
+      <span class="footer__strip footer__strip--1" data-footer-strip></span>
+      <span class="footer__strip footer__strip--2" data-footer-strip></span>
+      <span class="footer__strip footer__strip--3" data-footer-strip></span>
+      <span class="footer__strip footer__strip--4" data-footer-strip></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 3;
+    background-color: var(--color-bg);
+    border-top: var(--border-hairline);
+    padding-top: 120px;
+    overflow: hidden;
+  }
+
+  .footer__grid {
+    row-gap: 40px;
+    align-items: flex-start;
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  .footer__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer__link {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-fg);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    padding-bottom: 2px;
+    transition:
+      background-size var(--dur-wave) var(--ease-ui),
+      color var(--dur-fast) var(--ease-ui);
+  }
+
+  .footer__link:hover,
+  .footer__link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .footer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: right;
+  }
+
+  .footer__note {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-fg-muted);
+  }
+
+  .footer__copy {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-fg);
+  }
+
+  /* === Giant Wordmark + 4 Animated Bottom Strips === */
+  .footer__brand {
+    margin-top: 160px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer__wordmark-wrap {
+    width: 100%;
+    padding-inline: var(--header-pad-x);
+    margin-bottom: -6px;
+  }
+
+  .footer__wordmark {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .footer__wordmark-text {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .footer__wordmark-text--top {
+    font-size: 126px;
+    fill: transparent;
+    stroke: var(--color-stroke-outline-soft);
+    stroke-width: 1.5px;
+  }
+
+  .footer__wordmark-text--bottom {
+    font-size: 168px;
+    fill: var(--color-fg);
+  }
+
+  .footer__strips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    height: 80px;
+  }
+
+  .footer__strip {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    will-change: transform;
+  }
+
+  .footer__strip--1 {
+    background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-strip-1-end) 100%);
+  }
+
+  .footer__strip--2 {
+    background: linear-gradient(180deg, var(--color-strip-2-start) 0%, var(--color-strip-2-end) 100%);
+  }
+
+  .footer__strip--3 {
+    background: linear-gradient(180deg, var(--color-strip-3-start) 0%, var(--color-strip-3-end) 100%);
+  }
+
+  .footer__strip--4 {
+    background: linear-gradient(180deg, var(--color-strip-4-start) 0%, var(--color-bg) 100%);
+  }
+
+  @media (max-width: 1520px) {
+    .footer {
+      padding-top: 7.895vw;
+    }
+
+    .footer__link,
+    .footer__copy {
+      font-size: 1.0526vw;
+    }
+
+    .footer__brand {
+      margin-top: 10.5vw;
+    }
+  }
+
+  @media (max-width: 834px) {
+    .footer {
+      padding-top: 80px;
+    }
+
+    .footer__spacer {
+      display: none;
+    }
+
+    .footer__link,
+    .footer__copy {
+      font-size: 16px;
+    }
+
+    .footer__meta {
+      text-align: left;
+    }
+
+    .footer__brand {
+      margin-top: 80px;
+    }
+
+    .footer__wordmark-wrap {
+      padding-inline: var(--header-pad-x-mobile);
+    }
+
+    .footer__strips {
+      height: 52px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .footer {
+      padding-top: 64px;
+    }
+
+    .footer__link,
+    .footer__copy {
+      font-size: 14px;
+    }
+
+    .footer__strips {
+      height: 40px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/motion';
+
+  const initFooter = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const brand = document.querySelector<HTMLElement>('[data-footer-brand]');
+    if (!brand) return;
+
+    const strips = brand.querySelectorAll<HTMLElement>('[data-footer-strip]');
+    if (!strips.length) return;
+
+    gsap.from(strips, {
+      scaleY: 0,
+      duration: 0.9,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: brand,
+        start: 'top 92%',
+        once: true,
+      },
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFooter, { once: true });
+  } else {
+    initFooter();
+  }
+</script>

@@ -13,12 +13,19 @@ export interface MedalItem {
   alt: string;
 }
 
+export interface MedalEraMeta {
+  year: string;
+  category: string;
+  headline: string;
+}
+
 export interface MedalsConfig {
   sectionId: string;
   eyebrow: string;
   heading: string;
   description: string;
   featuredIds: string[];
+  eras: MedalEraMeta[];
   medals: MedalItem[];
 }
 
@@ -39,6 +46,28 @@ export const medalsConfig: MedalsConfig = {
     'sl-nat-fencing-2013-silver-1',
     'sl-nat-fencing-2013-silver-2',
     'sl-senior-fencing-2025-bronze',
+  ],
+  eras: [
+    {
+      year: '2010',
+      category: 'Distance Athletics',
+      headline: '10th Colombo Marathon — Gold Medal',
+    },
+    {
+      year: '2012',
+      category: 'National Foil & Mercantile Athletics',
+      headline: 'Sri Lanka National Foil & Mercantile Athletics',
+    },
+    {
+      year: '2013',
+      category: 'National Foil Fencing',
+      headline: 'Sri Lanka National Foil — Silver Medal',
+    },
+    {
+      year: '2025',
+      category: 'Senior National Fencing',
+      headline: 'Sri Lanka Senior Foil — Bronze Medal',
+    },
   ],
   medals: [
     {

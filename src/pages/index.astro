@@ -5,11 +5,19 @@ import ScrollQuote from '../components/sections/ScrollQuote.astro';
 import StickyPortrait from '../components/sections/StickyPortrait.astro';
 import AchievementsGrid from '../components/sections/AchievementsGrid.astro';
 import PhotoGallery from '../components/sections/PhotoGallery.astro';
+import BiographySection from '../components/sections/BiographySection.astro';
+import CredentialsBand from '../components/sections/CredentialsBand.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import TextMarquee from '../components/sections/TextMarquee.astro';
 import { heroConfig } from '../data/hero';
 import { quoteConfig } from '../data/quote';
 import { portraitConfig } from '../data/portrait';
 import { medalsConfig } from '../data/medals';
 import { galleryConfig } from '../data/gallery';
+import { biographyConfig } from '../data/biography';
+import { credentialsConfig } from '../data/credentials';
+import { contactConfig } from '../data/contact';
+import { footerConfig } from '../data/footer';
 
 const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
 const featuredMedals = medalsConfig.featuredIds
@@ -17,10 +25,18 @@ const featuredMedals = medalsConfig.featuredIds
   .filter((m): m is NonNullable<typeof m> => Boolean(m));
 ---
 
-<BaseLayout preloadImage={heroFirstFrame}>
+<BaseLayout preloadImage={heroFirstFrame} preloadMobileImage={heroConfig.mobileHeroSrc}>
   <HeroSequence {...heroConfig} />
   <ScrollQuote {...quoteConfig} />
   <StickyPortrait {...portraitConfig} />
-  <AchievementsGrid sectionId={medalsConfig.sectionId} medals={featuredMedals} />
+  <AchievementsGrid
+    sectionId={medalsConfig.sectionId}
+    medals={featuredMedals}
+    eras={medalsConfig.eras}
+  />
   <PhotoGallery {...galleryConfig} />
+  <BiographySection {...biographyConfig} />
+  <CredentialsBand {...credentialsConfig} />
+  <ContactSection {...contactConfig} />
+  <TextMarquee items={footerConfig.marqueeItems} />
 </BaseLayout>

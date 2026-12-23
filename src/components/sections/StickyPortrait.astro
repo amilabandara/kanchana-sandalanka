@@ -89,20 +89,6 @@ const {
     justify-content: flex-end;
   }
 
-  .magazine-cover__eyebrow {
-    position: relative;
-    z-index: 4;
-    font-family: var(--font-body);
-    font-size: var(--hero-kicker-size);
-    font-weight: 400;
-    letter-spacing: var(--hero-kicker-tracking);
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: auto;
-    padding-top: 16px;
-    will-change: transform;
-  }
-
   .magazine-cover__display {
     position: absolute;
     inset-inline: var(--header-pad-x);
@@ -128,7 +114,7 @@ const {
   .magazine-cover__display--front {
     z-index: 3;
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.34);
+    -webkit-text-stroke: 1.5px var(--color-stroke-outline-soft);
   }
 
   .magazine-cover__figure {
@@ -150,29 +136,6 @@ const {
     object-fit: contain;
     object-position: bottom center;
     filter: contrast(1.04) brightness(0.97) drop-shadow(0 28px 56px rgba(0, 0, 0, 0.9));
-  }
-
-  .magazine-cover__footer {
-    position: relative;
-    z-index: 4;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 24px;
-    border-top: var(--border-hairline);
-  }
-
-  .magazine-cover__meta {
-    font-family: var(--font-body);
-    font-size: var(--hero-kicker-size);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-fg-muted);
-  }
-
-  .magazine-cover__meta--accent {
-    color: var(--color-accent);
   }
 
   @media (max-width: 834px) {
@@ -218,18 +181,9 @@ const {
     }
   }
 
-  @media (max-width: 576px) {
-    .magazine-cover__footer {
-      flex-direction: column;
-      gap: 8px;
-      text-align: center;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .magazine-cover__display,
     .magazine-cover__figure,
-    .magazine-cover__eyebrow,
     .magazine-cover__glow {
       transform: none !important;
     }
@@ -243,66 +197,73 @@ const {
   const backText = section?.querySelector<HTMLElement>('[data-mag-text]');
   const frontText = section?.querySelector<HTMLElement>('[data-mag-text-front]');
   const figureEl = section?.querySelector<HTMLElement>('[data-mag-figure]');
-  const eyebrowEl = section?.querySelector<HTMLElement>('[data-mag-eyebrow]');
   const glowEl = section?.querySelector<HTMLElement>('[data-mag-glow]');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (section && backText && frontText && figureEl && !prefersReducedMotion) {
-    const isMobile = window.innerWidth <= 834;
+    const mm = gsap.matchMedia();
 
-    // Layers 1 & 3 (Synced back solid + front hairline stroke): refined upward glide + subtle horizontal drift
-    gsap.fromTo(
-      [backText, frontText],
-      { y: isMobile ? 45 : 95, x: isMobile ? 0 : -14, scale: 0.94 },
+    mm.add(
       {
-        y: isMobile ? -60 : -130,
-        x: isMobile ? 0 : 12,
-        scale: 1.05,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
-      }
-    );
+        isMobile: '(max-width: 834px)',
+        isDesktop: '(min-width: 835px)',
+      },
+      (context) => {
+        const { isMobile } = context.conditions as { isMobile: boolean; isDesktop: boolean };
 
-    // Layer 2 (Cutout foreground): gentler rise + subtle scale-in for clear, balanced 3D depth
-    gsap.fromTo(
-      figureEl,
-      { y: isMobile ? 30 : 65, scale: 0.95 },
-      {
-        y: isMobile ? -15 : -35,
-        scale: 1.03,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.85,
-        },
-      }
-    );
+        gsap.fromTo(
+          [backText, frontText],
+          { y: isMobile ? 45 : 95, x: isMobile ? 0 : -14, scale: 0.94 },
+          {
+            y: isMobile ? -60 : -130,
+            x: isMobile ? 0 : 12,
+            scale: 1.05,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
 
-    if (glowEl) {
-      gsap.fromTo(
-        glowEl,
-        { y: 20, scale: 0.84, opacity: 0.38 },
-        {
-          y: -25,
-          scale: 1.15,
-          opacity: 0.82,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.85,
-          },
+        gsap.fromTo(
+          figureEl,
+          { y: isMobile ? 30 : 65, scale: 0.95 },
+          {
+            y: isMobile ? -15 : -35,
+            scale: 1.03,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.85,
+            },
+          }
+        );
+
+        if (glowEl) {
+          gsap.fromTo(
+            glowEl,
+            { y: 20, scale: 0.84, opacity: 0.38 },
+            {
+              y: -25,
+              scale: 1.15,
+              opacity: 0.82,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.85,
+              },
+            }
+          );
         }
-      );
-    }
+      }
+    );
   }
 </script>

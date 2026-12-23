@@ -9,6 +9,8 @@ export interface HeroConfig {
   sectionId: string;
   accessibleH1: string;
   posterAlt: string;
+  mobileHeroSrc: string;
+  mobileHeroAlt: string;
   frameCount: number;
   framePathPrefix: string;
   frameExtension: string;
@@ -20,6 +22,9 @@ export const heroConfig: HeroConfig = {
   sectionId: 'hero',
   accessibleH1: 'Kanchana Sandalanka — Sri Lanka National Foil Fencer',
   posterAlt: 'Kanchana Sandalanka, Sri Lanka National Foil Fencer, preparing for a foil lunge',
+  mobileHeroSrc: '/images/kanchana-sandalanka-foil-lunge-mobile-hero.webp',
+  mobileHeroAlt:
+    'Kanchana Sandalanka executing a full foil lunge on the piste wearing her KANCHANA metallic lame and Sri Lanka flag patch',
   frameCount: 48,
   framePathPrefix: '/hero-frames/frame-',
   frameExtension: 'webp',
@@ -51,7 +56,7 @@ export const heroConfig: HeroConfig = {
     },
     {
       title: 'TOUCH',
-      subtitle: '29 career medals forged in endurance and precision.',
+      subtitle: '29 medals across track, marathon, and foil.',
       start: 0.91,
       end: 1.0,
     },

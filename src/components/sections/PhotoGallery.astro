@@ -26,6 +26,9 @@ const p5 = bySlot('s5');
 const p6 = bySlot('s6');
 const p7 = bySlot('s7');
 const p8 = bySlot('s8');
+const p9 = bySlot('s9');
+const p10 = bySlot('s10');
+const p11 = bySlot('s11');
 ---
 
 <section id={sectionId} class="section horiz-gallery" data-horiz-gallery aria-label="Photo Gallery">
@@ -173,13 +176,49 @@ const p8 = bySlot('s8');
 
       <div class="h-spacer h-spacer--half" aria-hidden="true"></div>
 
-      {/* Column 6: Large Hero Photo 2 at top + Closing Callout at bottom */}
+      {/* Column 6: Large Hero Photo 2 */}
       <div class="h-col h-col--large">
         {p8 && (
           <figure class:list={['h-item h-item--8', { 'is-muted': p8.muted }]}>
             <figcaption class="h-item__caption">{p8.caption}</figcaption>
             <div class="h-item__img-wrap" data-h-parallax>
               <img src={p8.src} alt={p8.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer" aria-hidden="true"></div>
+
+      {/* Column 7: Upper portrait + lower archival venue shot */}
+      <div class="h-col">
+        {p9 && (
+          <figure class:list={['h-item h-item--9', { 'is-muted': p9.muted }]}>
+            <figcaption class="h-item__caption">{p9.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p9.src} alt={p9.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+        {p10 && (
+          <figure class:list={['h-item h-item--10', { 'is-muted': p10.muted }]}>
+            <figcaption class="h-item__caption">{p10.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p10.src} alt={p10.alt} loading="lazy" decoding="async" class="h-item__img" />
+            </div>
+          </figure>
+        )}
+      </div>
+
+      <div class="h-spacer" aria-hidden="true"></div>
+
+      {/* Column 8: Closing Delegation Hero + Callout 2 */}
+      <div class="h-col h-col--large">
+        {p11 && (
+          <figure class:list={['h-item h-item--11', { 'is-muted': p11.muted }]}>
+            <figcaption class="h-item__caption">{p11.caption}</figcaption>
+            <div class="h-item__img-wrap" data-h-parallax>
+              <img src={p11.src} alt={p11.alt} loading="lazy" decoding="async" class="h-item__img" />
             </div>
           </figure>
         )}
@@ -227,7 +266,7 @@ const p8 = bySlot('s8');
 
   .horiz-gallery__outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.42);
+    -webkit-text-stroke: 1.5px var(--color-stroke-outline);
   }
 
   .horiz-gallery__sticky {
@@ -434,12 +473,42 @@ const p8 = bySlot('s8');
   }
 
   .h-item--8 {
-    margin-top: 1vh;
+    margin-top: auto;
+    margin-bottom: 6vh;
   }
 
   .h-item--8 .h-item__img-wrap {
     width: 60vh;
-    height: 52vh;
+    height: 50vh;
+  }
+
+  .h-item--9 {
+    margin-top: 2vh;
+  }
+
+  .h-item--9 .h-item__img-wrap {
+    width: 26vh;
+    height: 32vh;
+  }
+
+  .h-item--10 {
+    margin-top: auto;
+    margin-bottom: 6vh;
+    left: 12vh;
+  }
+
+  .h-item--10 .h-item__img-wrap {
+    width: 24vh;
+    height: 28vh;
+  }
+
+  .h-item--11 {
+    margin-top: 1vh;
+  }
+
+  .h-item--11 .h-item__img-wrap {
+    width: 60vh;
+    height: 50vh;
   }
 
   /* Inline Editorial Callouts (matching landonorris.com Callout 1 & Callout 2) */
@@ -535,31 +604,38 @@ const p8 = bySlot('s8');
     .h-item--5,
     .h-item--6,
     .h-item--7,
-    .h-item--8 {
+    .h-item--8,
+    .h-item--9,
+    .h-item--10,
+    .h-item--11 {
       margin: 0;
       left: 0;
     }
 
     .h-item--2,
     .h-item--4,
-    .h-item--7 {
+    .h-item--7,
+    .h-item--10 {
       margin-left: auto;
     }
 
-    .h-item--1 .h-item__img-wrap {
+    .h-item--1 .h-item__img-wrap,
+    .h-item--9 .h-item__img-wrap {
       width: 62vw;
       height: 76vw;
     }
 
     .h-item--2 .h-item__img-wrap,
     .h-item--4 .h-item__img-wrap,
-    .h-item--7 .h-item__img-wrap {
+    .h-item--7 .h-item__img-wrap,
+    .h-item--10 .h-item__img-wrap {
       width: 52vw;
       height: 52vw;
     }
 
     .h-item--3 .h-item__img-wrap,
-    .h-item--8 .h-item__img-wrap {
+    .h-item--8 .h-item__img-wrap,
+    .h-item--11 .h-item__img-wrap {
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 3;
@@ -613,121 +689,138 @@ const p8 = bySlot('s8');
   const parallaxWraps = Array.from(section?.querySelectorAll<HTMLElement>('[data-h-parallax]') ?? []);
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isDesktop = window.innerWidth > 991;
 
-  // Prepare SVG path lengths for scroll-driven foil-arc drawing
-  if (foilArcs.length > 0 && !prefersReducedMotion) {
-    foilArcs.forEach((path) => {
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = `${len}`;
-      path.style.strokeDashoffset = `${len * 0.72}`;
-    });
-  }
+  if (section && !prefersReducedMotion) {
+    const mm = gsap.matchMedia();
 
-  if (section && displayTitle && !prefersReducedMotion) {
-    gsap.fromTo(
-      displayTitle,
-      { x: isDesktop ? -24 : 0, y: 30 },
+    // Prepare SVG path lengths for scroll-driven foil-arc drawing
+    if (foilArcs.length > 0) {
+      foilArcs.forEach((path) => {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = `${len}`;
+        path.style.strokeDashoffset = `${len * 0.72}`;
+      });
+    }
+
+    mm.add(
       {
-        x: isDesktop ? 24 : 0,
-        y: -20,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: displayTitle,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
+        isDesktop: '(min-width: 992px)',
+        isMobile: '(max-width: 991px)',
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean };
+
+        if (displayTitle) {
+          gsap.fromTo(
+            displayTitle,
+            { x: isDesktop ? -24 : 0, y: 30 },
+            {
+              x: isDesktop ? 24 : 0,
+              y: -20,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: displayTitle,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.7,
+              },
+            }
+          );
+        }
+
+        if (stickyEl && track && isDesktop) {
+          const getScrollDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+
+          const horizontalTween = gsap.to(track, {
+            x: () => -getScrollDistance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stickyEl,
+              start: 'top top',
+              end: () => `+=${getScrollDistance()}`,
+              pin: true,
+              scrub: 0.85,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          if (arcsWrap) {
+            gsap.to(arcsWrap, {
+              xPercent: -10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: stickyEl,
+                start: 'top bottom',
+                end: () => `+=${getScrollDistance() + window.innerHeight}`,
+                scrub: 1.1,
+              },
+            });
+          }
+
+          if (foilArcs.length > 0) {
+            gsap.to(foilArcs, {
+              strokeDashoffset: 0,
+              stagger: 0.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: stickyEl,
+                start: 'top 80%',
+                end: () => `+=${getScrollDistance() + window.innerHeight * 0.4}`,
+                scrub: 1.1,
+              },
+            });
+          }
+
+          parallaxWraps.forEach((wrap) => {
+            const img = wrap.querySelector<HTMLImageElement>('.h-item__img');
+            if (!img) return;
+
+            gsap.fromTo(
+              img,
+              { x: 26 },
+              {
+                x: -26,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: wrap,
+                  containerAnimation: horizontalTween,
+                  start: 'left right',
+                  end: 'right left',
+                  scrub: true,
+                },
+              }
+            );
+          });
+
+          const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+          const arcsSvg = section.querySelector<SVGSVGElement>('.horiz-gallery__arcs-svg');
+          if (hasFinePointer && arcsSvg) {
+            const moveX = gsap.quickTo(arcsSvg, 'x', { duration: 0.9, ease: 'power3.out' });
+            const moveY = gsap.quickTo(arcsSvg, 'y', { duration: 0.9, ease: 'power3.out' });
+
+            const onPointerMove = (e: PointerEvent) => {
+              const rect = stickyEl.getBoundingClientRect();
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              moveX(nx * -28);
+              moveY(ny * -18);
+            };
+
+            const onPointerLeave = () => {
+              moveX(0);
+              moveY(0);
+            };
+
+            stickyEl.addEventListener('pointermove', onPointerMove);
+            stickyEl.addEventListener('pointerleave', onPointerLeave);
+
+            return () => {
+              stickyEl.removeEventListener('pointermove', onPointerMove);
+              stickyEl.removeEventListener('pointerleave', onPointerLeave);
+            };
+          }
+        }
       }
     );
-  }
-
-  if (section && stickyEl && track && isDesktop && !prefersReducedMotion) {
-    const getScrollDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
-    // 1. Pinned vertical-to-horizontal track scrub (exact landonorris.com mechanic)
-    const horizontalTween = gsap.to(track, {
-      x: () => -getScrollDistance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: stickyEl,
-        start: 'top top',
-        end: () => `+=${getScrollDistance()}`,
-        pin: true,
-        scrub: 0.85,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    // 1b. Scroll-drawn foil-blade trajectory arcs drifting behind the track at 0.3x speed
-    if (arcsWrap) {
-      gsap.to(arcsWrap, {
-        xPercent: -10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: stickyEl,
-          start: 'top bottom',
-          end: () => `+=${getScrollDistance() + window.innerHeight}`,
-          scrub: 1.1,
-        },
-      });
-    }
-
-    if (foilArcs.length > 0) {
-      gsap.to(foilArcs, {
-        strokeDashoffset: 0,
-        stagger: 0.08,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: stickyEl,
-          start: 'top 80%',
-          end: () => `+=${getScrollDistance() + window.innerHeight * 0.4}`,
-          scrub: 1.1,
-        },
-      });
-    }
-
-    // 2. Per-image inner horizontal window parallax as each photo travels across the viewport
-    parallaxWraps.forEach((wrap) => {
-      const img = wrap.querySelector<HTMLImageElement>('.h-item__img');
-      if (!img) return;
-
-      gsap.fromTo(
-        img,
-        { x: 26 },
-        {
-          x: -26,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: wrap,
-            containerAnimation: horizontalTween,
-            start: 'left right',
-            end: 'right left',
-            scrub: true,
-          },
-        }
-      );
-    });
-
-    // 3. Subtle mouse-reactive drift on the background foil-blade SVG arcs
-    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const arcsSvg = section.querySelector<SVGSVGElement>('.horiz-gallery__arcs-svg');
-    if (hasFinePointer && arcsSvg) {
-      const moveX = gsap.quickTo(arcsSvg, 'x', { duration: 0.9, ease: 'power3.out' });
-      const moveY = gsap.quickTo(arcsSvg, 'y', { duration: 0.9, ease: 'power3.out' });
-
-      stickyEl.addEventListener('pointermove', (e: PointerEvent) => {
-        const rect = stickyEl.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        moveX(nx * -28);
-        moveY(ny * -18);
-      });
-
-      stickyEl.addEventListener('pointerleave', () => {
-        moveX(0);
-        moveY(0);
-      });
-    }
   }
 </script>

@@ -1,50 +1,26 @@
 ---
-import type { MedalItem } from '../../data/medals';
+import type { MedalEraMeta, MedalItem } from '../../data/medals';
 
 export interface Props {
   sectionId?: string;
   medals: MedalItem[];
+  eras: MedalEraMeta[];
 }
 
 const {
   sectionId = 'medals',
   medals,
+  eras: eraMetaList,
 } = Astro.props;
 
-interface HighlightEra {
-  year: string;
-  category: string;
-  headline: string;
+interface HighlightEra extends MedalEraMeta {
   medals: MedalItem[];
 }
 
-const eraMeta: Record<string, { category: string; headline: string }> = {
-  '2010': {
-    category: 'International Athletics',
-    headline: 'Colombo Marathon — International Gold',
-  },
-  '2012': {
-    category: 'National Foil & Mercantile Athletics',
-    headline: 'Sri Lanka National Foil Champion & Mercantile Athletics',
-  },
-  '2013': {
-    category: 'National Foil Fencing',
-    headline: 'National Foil Silver — Individual / Team',
-  },
-  '2025': {
-    category: 'Senior National Fencing',
-    headline: 'Senior National Foil Podium — 12-Year Comeback',
-  },
-};
-
-const orderedYears = ['2010', '2012', '2013', '2025'];
-
-const eras: HighlightEra[] = orderedYears
-  .map((year) => ({
-    year,
-    category: eraMeta[year]?.category ?? '',
-    headline: eraMeta[year]?.headline ?? year,
-    medals: medals.filter((m) => m.year === year),
+const eras: HighlightEra[] = eraMetaList
+  .map((era) => ({
+    ...era,
+    medals: medals.filter((m) => m.year === era.year),
   }))
   .filter((era) => era.medals.length > 0);
 ---
@@ -59,13 +35,13 @@ const eras: HighlightEra[] = orderedYears
               <span>{era.year}</span>
             </span>
 
-            <h6 class="highlight__category">{era.category}</h6>
-            <h4 class="highlight__headline">{era.headline}</h4>
+            <p class="highlight__category">{era.category}</p>
+            <h3 class="highlight__headline">{era.headline}</h3>
 
             <div class="highlight__layout" role="list">
               {era.medals.map((medal) => (
                 <article role="listitem" class="highlight-medal" data-highlight-medal>
-                  <div class="highlight-medal__stage" data-medal-stage title={`${medal.event} (${medal.year})`}>
+                  <div class="highlight-medal__stage" data-medal-stage>
                     <span class="highlight-medal__aura" aria-hidden="true"></span>
                     <div class="highlight-medal__pendulum" data-medal-pendulum>
                       <img
@@ -79,6 +55,10 @@ const eras: HighlightEra[] = orderedYears
                       />
                     </div>
                   </div>
+                  <p class="highlight-medal__caption">
+                    <span class="highlight-medal__title">{medal.title}</span>
+                    <span class="highlight-medal__tier">{medal.tier}</span>
+                  </p>
                 </article>
               ))}
             </div>
@@ -301,6 +281,31 @@ const eras: HighlightEra[] = orderedYears
 
   .highlight-medal:hover .highlight-medal__img {
     filter: drop-shadow(0 36px 48px rgba(0, 0, 0, 0.96));
+  }
+
+  .highlight-medal__caption {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .highlight-medal__title {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-fg);
+  }
+
+  .highlight-medal__tier {
+    font-family: var(--font-body);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
   }
 
   /* Floating Back-to-Top Progress Ring (exact ranomi.nl/highlights spec) */

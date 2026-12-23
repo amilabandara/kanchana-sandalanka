@@ -51,9 +51,19 @@
   /* === Borders & Overlays === */
   --color-border: #333333;
   --color-border-light: #d5d5d5;
+  --color-stroke-outline: rgba(255, 255, 255, 0.42);
+  --color-stroke-outline-soft: rgba(255, 255, 255, 0.3);
   --color-hover-surface: rgba(51, 51, 51, 0.702);
   --color-backdrop: rgba(0, 0, 0, 0.702);
   --color-shadow: rgba(0, 0, 0, 0.102);
+
+  /* === Footer Gradient Strip Stops === */
+  --color-strip-1-end: #6b0914;
+  --color-strip-2-start: #b81223;
+  --color-strip-2-end: #42050c;
+  --color-strip-3-start: #7d0c18;
+  --color-strip-3-end: #240307;
+  --color-strip-4-start: #45060d;
 
   /* === Typography Families (Zero Substitution) === */
   --font-body: 'roc-grotesk', sans-serif;

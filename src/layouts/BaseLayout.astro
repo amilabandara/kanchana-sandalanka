@@ -2,19 +2,73 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/sections/Header.astro';
+import Footer from '../components/sections/Footer.astro';
 import { siteConfig } from '../data/site';
+import { footerConfig } from '../data/footer';
 
 export interface Props {
   title?: string;
   description?: string;
   preloadImage?: string;
+  preloadMobileImage?: string;
+  ogImage?: string;
 }
 
 const {
   title = siteConfig.seo.title,
   description = siteConfig.seo.description,
   preloadImage,
+  preloadMobileImage,
+  ogImage = siteConfig.seo.ogImage,
 } = Astro.props;
+
+const siteOrigin = siteConfig.seo.origin.replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  dateCreated: '2026-12-22T00:00:00+05:30',
+  dateModified: '2026-12-23T00:00:00+05:30',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${siteOrigin}/#kanchana-sandalanka`,
+    name: 'Kanchana Sandalanka',
+    alternateName: ['K. W. Kanchana Sandalanka'],
+    url: `${siteOrigin}/`,
+    image: ogImageUrl,
+    description:
+      'Sri Lankan national foil fencer, 3x National Fencing Championship medalist (Gold, Silver, Bronze), international Team Sri Lanka representative, and former long-distance track and marathon athlete from Badulla.',
+    jobTitle: 'Competitive Foil Fencer',
+    nationality: {
+      '@type': 'Country',
+      name: 'Sri Lanka',
+    },
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Badulla, Sri Lanka',
+    },
+    knowsAbout: [
+      'Foil Fencing',
+      'Fencing Footwork and Tactics',
+      'Long-Distance Running (800m, 5000m, 10000m)',
+      'Marathon Endurance Training',
+      'Sri Lanka National Athletics',
+    ],
+    memberOf: {
+      '@type': 'SportsOrganization',
+      name: 'National Association of Fencing Sri Lanka',
+    },
+    award: [
+      'Sri Lanka National Fencing Championship — Gold Medalist',
+      'Sri Lanka National Fencing Championship — Silver Medalist',
+      'Sri Lanka Senior Fencing Competition — Bronze Medalist',
+      '10th Colombo Marathon — Gold Medalist',
+    ],
+    sameAs: siteConfig.seo.sameAs,
+  },
+};
 ---
 
 <!doctype html>
@@ -25,7 +79,33 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* Open Graph */}
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    {/* Twitter / X Card */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {/* Structured Data (ProfilePage + Person) */}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(profileSchema).replace(/</g, '\\u003c')}
+    />
+
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} media="(min-width: 835px)" fetchpriority="high" />
+    )}
+    {preloadMobileImage && (
+      <link rel="preload" as="image" href={preloadMobileImage} media="(max-width: 834px)" fetchpriority="high" />
+    )}
   </head>
   <body>
     <Header
@@ -44,6 +124,14 @@ const {
     <main>
       <slot />
     </main>
+
+    <Footer
+      contactNote={footerConfig.contactNote}
+      columns={footerConfig.columns}
+      copyright={footerConfig.copyright}
+      wordmarkTop={footerConfig.wordmarkTop}
+      wordmarkBottom={footerConfig.wordmarkBottom}
+    />
 
     <script>
       import { initMotion } from '../scripts/motion';

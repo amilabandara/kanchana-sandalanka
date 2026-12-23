@@ -1,0 +1,755 @@
+---
+import type { BiographyCta, CompetitionRecordRow } from '../../data/biography';
+
+export interface Props {
+  sectionId?: string;
+  bannerSolid: string;
+  bannerOutline: string;
+  leadBefore: string;
+  leadAccent: string;
+  leadAfter: string;
+  cutoutSrc?: string;
+  cutoutAlt?: string;
+  interludeSrc?: string;
+  interludeAlt?: string;
+  interludeCaption?: string;
+  paragraphs: string[];
+  ctas: BiographyCta[];
+  recordSolid: string;
+  recordOutline: string;
+  recordSubtitle: string;
+  recordCaption: string;
+  records: CompetitionRecordRow[];
+}
+
+const {
+  sectionId = 'biography',
+  bannerSolid,
+  bannerOutline,
+  leadBefore,
+  leadAccent,
+  leadAfter,
+  cutoutSrc,
+  cutoutAlt,
+  interludeSrc,
+  interludeAlt,
+  interludeCaption,
+  paragraphs,
+  ctas,
+  recordSolid,
+  recordOutline,
+  recordSubtitle,
+  recordCaption,
+  records,
+} = Astro.props;
+---
+
+<section id={sectionId} class="section bio-section" data-bio-section aria-labelledby={`${sectionId}-heading`}>
+  <div class="bio-section__top">
+    {/* Chapter Display Banner (matches ACHIEVEMENTS & PHOTO GALLERY visual rhythm) */}
+    <div class="bio-section__banner">
+      <h2 id={`${sectionId}-heading`} class="bio-section__display" data-bio-display>
+        <span class="bio-section__solid">{bannerSolid}</span>{' '}
+        <span class="bio-section__outline">{bannerOutline}</span>
+      </h2>
+    </div>
+
+    {/* Row 1 & Row 2: Asymmetric 12-Col Editorial Bio (ranomi.nl .section.--columns) */}
+    <div class="container bio-section__editorial">
+      <div class="part-9 part-m-10 part-s-12 bio-section__lead-col" data-bio-reveal>
+        <p class="bio-section__lead">
+          {leadBefore}<strong class="bio-section__accent">{leadAccent}</strong>{leadAfter}
+        </p>
+      </div>
+
+      {cutoutSrc ? (
+        <div class="part-6 part-m-12 bio-section__media-col" data-bio-reveal>
+          <div class="bio-section__cutout-stage">
+            <span class="bio-section__cutout-glow" aria-hidden="true"></span>
+            <img
+              src={cutoutSrc}
+              alt={cutoutAlt ?? ''}
+              loading="lazy"
+              decoding="async"
+              class="bio-section__cutout-img"
+              data-bio-cutout
+            />
+            <span class="bio-section__cutout-fade" aria-hidden="true"></span>
+          </div>
+        </div>
+      ) : (
+        <div class="part-6 bio-section__spacer" aria-hidden="true"></div>
+      )}
+
+      <div class="part-6 part-m-12 bio-section__copy-col" data-bio-reveal>
+        <div class="bio-section__paragraphs">
+          {paragraphs.map((text) => (
+            <p class="bio-section__paragraph">{text}</p>
+          ))}
+        </div>
+
+        {ctas.length > 0 && (
+          <div class="buttons bio-section__actions">
+            {ctas.map((cta) => (
+              <a
+                href={cta.href}
+                class:list={['button', { '-secondary': cta.variant === 'secondary' }]}
+                target={cta.external ? '_blank' : undefined}
+                rel={cta.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="button__label">{cta.label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+
+  {/* Full-Width Sticky Slide-Over Training Bout Interlude */}
+  {interludeSrc && (
+    <div class="bio-interlude" data-bio-interlude>
+      <figure class="bio-interlude__frame" data-bio-interlude-frame>
+        <img
+          src={interludeSrc}
+          alt={interludeAlt ?? ''}
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+          class="bio-interlude__img"
+          data-bio-interlude-img
+        />
+        <span class="bio-interlude__vignette" aria-hidden="true"></span>
+        {interludeCaption && (
+          <figcaption class="bio-interlude__caption">{interludeCaption}</figcaption>
+        )}
+      </figure>
+    </div>
+  )}
+
+  {/* Row 3: Verified Competition Record Table — slides cleanly over the sticky interlude */}
+  <div class="bio-section__record-panel">
+    <div class="container bio-section__record" data-bio-reveal>
+    <div class="part-12 bio-section__record-head">
+      <h3 class="bio-section__record-display">
+        <span class="bio-section__solid">{recordSolid}</span>{' '}
+        <span class="bio-section__outline">{recordOutline}</span>
+      </h3>
+      <p class="bio-section__record-sub">{recordSubtitle}</p>
+    </div>
+
+    <div class="part-12 bio-section__table-wrap">
+      <table class="bio-table">
+        <caption class="sr-only">{recordCaption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col">Championship</th>
+            <th scope="col">Discipline</th>
+            <th scope="col">Location</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {records.map((row) => (
+            <tr class="bio-table__row">
+              <td data-label="Year" class="bio-table__year">{row.year}</td>
+              <td data-label="Championship" class="bio-table__event">{row.championship}</td>
+              <td data-label="Discipline" class="bio-table__discipline">{row.discipline}</td>
+              <td data-label="Location" class="bio-table__location">{row.location}</td>
+              <td data-label="Result" class="bio-table__result">
+                <span class:list={['bio-table__dot', row.highlight ? `is-${row.highlight}` : undefined]} aria-hidden="true"></span>
+                <span>{row.result}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+  .bio-section {
+    position: relative;
+    z-index: 3;
+    background-color: var(--color-bg);
+    border-top: var(--border-hairline);
+    overflow-x: clip;
+  }
+
+  .bio-section__top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-bg);
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+
+  /* === Full-Width Slide-Over Training Bout Interlude (slides up over Biography) === */
+  .bio-interlude {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 92svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+    box-shadow: 0 -48px 96px rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+  }
+
+  .bio-interlude__frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0;
+    will-change: transform, border-radius;
+  }
+
+  .bio-interlude__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+    will-change: transform;
+  }
+
+  .bio-interlude__vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 24%, transparent 72%, rgba(0, 0, 0, 0.72) 100%);
+  }
+
+  .bio-interlude__caption {
+    position: absolute;
+    inset-inline-start: var(--header-pad-x);
+    inset-block-end: 36px;
+    z-index: 2;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  .bio-section__record-panel {
+    position: relative;
+    z-index: 2;
+    background-color: var(--color-bg);
+    padding-top: 112px;
+    padding-bottom: var(--section-gap-xl);
+  }
+
+  .bio-section__banner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--header-pad-x);
+    padding-bottom: 72px;
+  }
+
+  .bio-section__display {
+    font-family: var(--font-display);
+    font-size: clamp(50px, 10.2vw, 178px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-fg);
+    will-change: transform;
+  }
+
+  .bio-section__solid {
+    color: var(--color-fg);
+  }
+
+  .bio-section__outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-stroke-outline);
+  }
+
+  .bio-section__editorial {
+    row-gap: var(--row-gap-xl);
+    align-items: center;
+  }
+
+  .bio-section__media-col {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .bio-section__cutout-stage {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .bio-section__cutout-glow {
+    position: absolute;
+    inset: 6% -12% 8%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 56% 52% at 50% 42%,
+      var(--color-accent-soft) 0%,
+      var(--color-surface-dark) 44%,
+      transparent 74%
+    );
+    opacity: 0.55;
+  }
+
+  .bio-section__cutout-img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: 100%;
+    max-height: 640px;
+    height: auto;
+    object-fit: contain;
+    filter: contrast(1.03) brightness(0.96) drop-shadow(0 28px 48px rgba(0, 0, 0, 0.9));
+    will-change: transform;
+  }
+
+  .bio-section__cutout-fade {
+    position: absolute;
+    inset-inline: -8%;
+    inset-block-end: 0;
+    height: 18%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, var(--color-bg) 100%);
+  }
+
+  /* Matches design-system.md h3 scale: 48px -> 3.15vw -> 32px -> 30px */
+  .bio-section__lead {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-fg);
+  }
+
+  .bio-section__accent {
+    font-weight: 400;
+    color: var(--color-accent);
+  }
+
+  .bio-section__paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bio-section__paragraph {
+    color: var(--color-fg-muted);
+    line-height: 1.55;
+  }
+
+  .bio-section__paragraph:first-child {
+    color: var(--color-fg);
+  }
+
+  .bio-section__actions {
+    margin-top: 40px;
+  }
+
+  /* === Verified Competition Record Table === */
+  .bio-section__record {
+    row-gap: 40px;
+  }
+
+  .bio-section__record-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bio-section__record-display {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.8vw, 76px);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: var(--color-fg);
+  }
+
+  .bio-section__record-sub {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+  }
+
+  .bio-section__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .bio-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .bio-table thead th {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    padding: 0 16px 18px 0;
+    border-bottom: var(--border-hairline);
+  }
+
+  .bio-table thead th:last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  .bio-table__row {
+    border-bottom: var(--border-hairline);
+    transition: background-color var(--dur-fast) var(--ease-ui);
+  }
+
+  .bio-table__row:hover {
+    background-color: var(--color-surface-elevated);
+  }
+
+  .bio-table tbody td {
+    padding: 22px 16px 22px 0;
+    vertical-align: middle;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+  }
+
+  .bio-table tbody td:last-child {
+    padding-right: 0;
+  }
+
+  .bio-table__year {
+    font-family: var(--font-display);
+    color: var(--color-fg);
+    white-space: nowrap;
+  }
+
+  .bio-table__event {
+    color: var(--color-fg);
+  }
+
+  .bio-table__result {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    color: var(--color-fg);
+    white-space: nowrap;
+  }
+
+  .bio-table__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-circle);
+    background-color: var(--color-fg-muted);
+    flex: none;
+  }
+
+  .bio-table__dot.is-gold {
+    background-color: var(--color-medal-gold);
+  }
+
+  .bio-table__dot.is-silver {
+    background-color: var(--color-border-light);
+  }
+
+  .bio-table__dot.is-bronze {
+    background-color: var(--color-medal-bronze);
+  }
+
+  .bio-table__dot.is-international {
+    background-color: var(--color-accent);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1520px) {
+    .bio-section__top {
+      padding-top: 6vw;
+      padding-bottom: 7.5vw;
+    }
+
+    .bio-section__record-panel {
+      padding-top: 7vw;
+      padding-bottom: var(--section-gap-fluid);
+    }
+
+    .bio-section__banner {
+      padding-bottom: 5vw;
+    }
+
+    .bio-section__editorial {
+      row-gap: var(--row-gap-fluid);
+    }
+
+    .bio-section__lead {
+      font-size: 3.15vw;
+    }
+
+    .bio-table tbody td {
+      font-size: 1.0526vw;
+    }
+  }
+
+  @media (max-width: 834px) {
+    .bio-section__top {
+      position: relative;
+      padding-bottom: 64px;
+    }
+
+    .bio-interlude {
+      height: 58svh;
+    }
+
+    .bio-interlude__caption {
+      inset-inline-start: var(--header-pad-x-mobile);
+      inset-block-end: 20px;
+    }
+
+    .bio-section__record-panel {
+      padding-top: 64px;
+    }
+
+    .bio-section__banner {
+      padding-inline: var(--header-pad-x-mobile);
+      padding-bottom: 48px;
+    }
+
+    .bio-section__display {
+      font-size: clamp(40px, 11.5vw, 92px);
+    }
+
+    .bio-section__outline {
+      -webkit-text-stroke-width: 1px;
+    }
+
+    .bio-section__spacer {
+      display: none;
+    }
+
+    .bio-section__cutout-stage {
+      max-width: 280px;
+    }
+
+    .bio-section__cutout-img {
+      max-height: 480px;
+    }
+
+    .bio-section__lead {
+      font-size: 32px;
+    }
+
+    .bio-table thead {
+      display: none;
+    }
+
+    .bio-table,
+    .bio-table tbody,
+    .bio-table tr,
+    .bio-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .bio-table__row {
+      padding: 20px 0;
+    }
+
+    .bio-table tbody td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 5px 0;
+      font-size: 15px;
+      text-align: right;
+    }
+
+    .bio-table tbody td::before {
+      content: attr(data-label);
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-fg-muted);
+      text-align: left;
+      flex: none;
+    }
+
+    .bio-table__result {
+      white-space: normal;
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .bio-section__top {
+      padding-top: var(--section-gap-mobile);
+      padding-bottom: 48px;
+    }
+
+    .bio-section__record-panel {
+      padding-top: 56px;
+      padding-bottom: var(--section-gap-mobile);
+    }
+
+    .bio-section__editorial {
+      row-gap: var(--row-gap-mobile);
+    }
+
+    .bio-section__lead {
+      font-size: 30px;
+    }
+
+    .bio-section__actions {
+      margin-top: 32px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../../scripts/motion';
+
+  const initBiography = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const displayTitle = document.querySelector<HTMLElement>('[data-bio-display]');
+    if (displayTitle) {
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          isDesktop: '(min-width: 835px)',
+          isMobile: '(max-width: 834px)',
+        },
+        (context) => {
+          const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean };
+          gsap.fromTo(
+            displayTitle,
+            { x: isDesktop ? -24 : 0, y: 28 },
+            {
+              x: isDesktop ? 24 : 0,
+              y: -18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: displayTitle,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.7,
+              },
+            }
+          );
+        }
+      );
+    }
+
+    const cutoutImg = document.querySelector<HTMLElement>('[data-bio-cutout]');
+    if (cutoutImg) {
+      gsap.fromTo(
+        cutoutImg,
+        { y: 28 },
+        {
+          y: -22,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: cutoutImg,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        }
+      );
+    }
+
+    const interludeFrame = document.querySelector<HTMLElement>('[data-bio-interlude-frame]');
+    const interludeImg = document.querySelector<HTMLElement>('[data-bio-interlude-img]');
+    if (interludeFrame && interludeImg) {
+      gsap.fromTo(
+        interludeFrame,
+        { scale: 0.92, borderRadius: '24px' },
+        {
+          scale: 1,
+          borderRadius: '0px',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: interludeFrame,
+            start: 'top bottom',
+            end: 'top 15%',
+            scrub: 0.7,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        interludeImg,
+        { scale: 1.08 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: interludeFrame,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.85,
+          },
+        }
+      );
+    }
+
+    const blocks = document.querySelectorAll<HTMLElement>('[data-bio-reveal]');
+    blocks.forEach((block) => {
+      gsap.from(block, {
+        y: 36,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: block,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBiography, { once: true });
+  } else {
+    initBiography();
+  }
+</script>

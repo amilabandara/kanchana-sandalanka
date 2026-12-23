@@ -5,6 +5,8 @@ export interface Props {
   sectionId?: string;
   accessibleH1: string;
   posterAlt: string;
+  mobileHeroSrc: string;
+  mobileHeroAlt: string;
   frameCount: number;
   framePathPrefix: string;
   frameExtension: string;
@@ -16,6 +18,8 @@ const {
   sectionId = 'hero',
   accessibleH1,
   posterAlt,
+  mobileHeroSrc,
+  mobileHeroAlt,
   frameCount,
   framePathPrefix,
   frameExtension,
@@ -46,6 +50,16 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       decoding="async"
       class="hero-sequence__poster"
       data-hero-poster
+    />
+
+    <img
+      src={mobileHeroSrc}
+      alt={mobileHeroAlt}
+      width="1440"
+      height="810"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-sequence__mobile-img"
     />
 
     <canvas
@@ -109,11 +123,19 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   }
 
   .hero-sequence__poster,
+  .hero-sequence__mobile-img,
   .hero-sequence__canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .hero-sequence__mobile-img {
+    display: none;
+    object-fit: cover;
+    object-position: 46% center;
+    z-index: 2;
   }
 
   .hero-sequence__poster {
@@ -186,16 +208,6 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   .hero-sequence__beat.is-initial {
     opacity: 1;
     transform: translateY(0);
-  }
-
-  .hero-sequence__kicker {
-    font-family: var(--font-body);
-    font-size: var(--hero-kicker-size);
-    font-weight: 400;
-    letter-spacing: var(--hero-kicker-tracking);
-    text-transform: uppercase;
-    color: var(--color-accent);
-    line-height: 1.4;
   }
 
   .hero-sequence__title {
@@ -272,26 +284,6 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
     }
   }
 
-  /* Bottom Accent Hairline Progress */
-  .hero-sequence__progress {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline: 0;
-    height: 2px;
-    z-index: 5;
-    background-color: var(--color-border);
-  }
-
-  .hero-sequence__progress-fill {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-accent);
-    transform-origin: left center;
-    transform: scaleX(0);
-    will-change: transform;
-  }
-
   @media (max-width: 1520px) {
     .hero-sequence__title {
       font-size: var(--hero-title-fluid);
@@ -307,6 +299,19 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   }
 
   @media (max-width: 834px) {
+    .hero-sequence {
+      height: 100svh;
+    }
+
+    .hero-sequence__poster,
+    .hero-sequence__canvas {
+      display: none;
+    }
+
+    .hero-sequence__mobile-img {
+      display: block;
+    }
+
     .hero-sequence__title {
       font-size: var(--hero-title-tablet);
     }
@@ -341,8 +346,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       height: 100svh;
     }
 
-    .hero-sequence__scroll,
-    .hero-sequence__progress {
+    .hero-sequence__scroll {
       display: none;
     }
   }
@@ -354,15 +358,18 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
   const section = document.querySelector<HTMLElement>('[data-hero-sequence]');
   const canvas = section?.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   const poster = section?.querySelector<HTMLImageElement>('[data-hero-poster]');
-  const progressFill = section?.querySelector<HTMLElement>('[data-hero-progress]');
   const scrollCue = section?.querySelector<HTMLElement>('[data-hero-scroll-cue]');
   const beatEls = Array.from(section?.querySelectorAll<HTMLElement>('[data-hero-beat]') ?? []);
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileViewport = window.matchMedia('(max-width: 834px)').matches;
 
-  if (section && canvas && !prefersReducedMotion) {
+  // On mobile (<=834px), render the lightweight static editorial hero image with zero frame downloads
+  if (section && canvas && !prefersReducedMotion && !isMobileViewport) {
     const ctx = canvas.getContext('2d');
-    const frameCount = Number(section.dataset.frameCount ?? 96);
+    const bgColor =
+      getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim() || '#000';
+    const frameCount = Number(section.dataset.frameCount ?? 48);
     const prefix = section.dataset.framePrefix ?? '/hero-frames/frame-';
     const ext = section.dataset.frameExtension ?? 'webp';
 
@@ -395,7 +402,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       const dx = (cw - drawW) / 2;
       const dy = (ch - drawH) / 2;
 
-      ctx.fillStyle = '#000000';
+      ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, dx, dy, drawW, drawH);
     };
@@ -484,6 +491,7 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
       frames[index] = img;
     };
 
+    // Desktop priority preload: frame 0 first, then every 4th keyframe, then all remaining frames
     loadFrame(0);
     for (let i = 4; i < frameCount; i += 4) loadFrame(i);
     for (let i = 1; i < frameCount; i++) {
@@ -506,9 +514,6 @@ const firstFrameSrc = `${framePathPrefix}001.${frameExtension}`;
         renderFrame(currentFrameIndex);
         updateBeats(smoothProgress);
 
-        if (progressFill) {
-          progressFill.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
-        }
         if (scrollCue) {
           scrollCue.classList.toggle('is-hidden', smoothProgress > 0.04);
         }
