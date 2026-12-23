@@ -10,11 +10,14 @@ import { portraitConfig } from '../data/portrait';
 import { medalsConfig } from '../data/medals';
 
 const heroFirstFrame = `${heroConfig.framePathPrefix}001.${heroConfig.frameExtension}`;
+const featuredMedals = medalsConfig.featuredIds
+  .map((id) => medalsConfig.medals.find((m) => m.id === id))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m));
 ---
 
 <BaseLayout preloadImage={heroFirstFrame}>
   <HeroSequence {...heroConfig} />
   <ScrollQuote {...quoteConfig} />
   <StickyPortrait {...portraitConfig} />
-  <AchievementsGrid sectionId={medalsConfig.sectionId} medals={medalsConfig.medals} />
+  <AchievementsGrid sectionId={medalsConfig.sectionId} medals={featuredMedals} />
 </BaseLayout>

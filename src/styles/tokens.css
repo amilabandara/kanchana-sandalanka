@@ -30,13 +30,14 @@
 
   --color-fg: #ffffff;
   --color-fg-inverse: #000000;
+  --color-fg-on-accent: #ffffff;
   --color-fg-muted: #a0a0a0;
   --color-fg-dim: #333333;
   --color-fg-reveal-mid: rgba(255, 255, 255, 0.5);
 
   /* === Brand & Interactive Accents === */
-  --color-accent: #19e0e3;
-  --color-accent-soft: rgba(25, 224, 227, 0.231);
+  --color-accent: #e6192e;
+  --color-accent-soft: rgba(230, 25, 46, 0.24);
   --color-accent-blue: #0d60fd;
   --color-accent-aqua: #9bd4d7;
 

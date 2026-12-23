@@ -18,101 +18,23 @@ const {
       {medals.map((medal, index) => (
         <article
           role="listitem"
-          class:list={['medal-card', { 'is-staggered': index % 2 === 1 }]}
+          class="medal-card"
           data-medal-card
-          data-category={medal.category}
-          data-stagger={index % 2 === 1 ? 'even' : 'odd'}
+          data-col={index % 4}
+          data-col-mobile={index % 2}
         >
-          <div class="medal-card__inner">
-            <div class="medal-card__frame-box">
-              {/* Desktop / Tablet notched hairline border (base + hover cyan overlay) */}
-              <div class="medal-card__svg-wrap is-desktop" aria-hidden="true">
-                <svg
-                  class="medal-card__svg is-base"
-                  width="100%"
-                  height="100%"
-                  viewBox="0 0 407 411"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M8 .5h390.89a7.5 7.5 0 0 1 7.5 7.5v356.983a7.5 7.5 0 0 1-7.5 7.5H263.329a23.502 23.502 0 0 0-18.375 8.849l-16.499 20.695a22.502 22.502 0 0 1-17.593 8.473H8A7.5 7.5 0 0 1 .5 403V8A7.5 7.5 0 0 1 8 .5Z"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-                <svg
-                  class="medal-card__svg is-overlay"
-                  width="100%"
-                  height="100%"
-                  viewBox="0 0 407 411"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-              </div>
-
-              {/* Mobile notched hairline border (wider bottom cutout for 2-col layout) */}
-              <div class="medal-card__svg-wrap is-mobile" aria-hidden="true">
-                <svg
-                  class="medal-card__svg is-base"
-                  width="100%"
-                  height="100%"
-                  viewBox="0 0 187 188"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                    stroke="currentColor"
-                    stroke-width="1.25"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-                <svg
-                  class="medal-card__svg is-overlay"
-                  width="100%"
-                  height="100%"
-                  viewBox="0 0 187 188"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-              </div>
-
-              <div class="medal-card__media">
-                <img
-                  src={medal.image}
-                  alt={medal.alt}
-                  width="640"
-                  height="640"
-                  loading="lazy"
-                  decoding="async"
-                  class="medal-card__img"
-                />
-              </div>
-            </div>
-
-            <div class="medal-card__meta">
-              <h3 class="medal-card__label" title={medal.event}>{medal.title}</h3>
-              <span class="medal-card__year">{medal.year}</span>
+          <div class="medal-card__stage" data-medal-stage title={`${medal.event} (${medal.year})`}>
+            <span class="medal-card__aura" aria-hidden="true"></span>
+            <div class="medal-card__pendulum" data-medal-pendulum>
+              <img
+                src={medal.image}
+                alt={medal.alt}
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                class="medal-card__img"
+              />
             </div>
           </div>
         </article>
@@ -126,8 +48,9 @@ const {
     position: relative;
     z-index: 3;
     background-color: var(--color-bg);
-    padding-top: 24px;
+    padding-top: 64px;
     padding-bottom: var(--section-gap-xl);
+    overflow-x: clip;
   }
 
   .achievements__inner {
@@ -137,13 +60,14 @@ const {
     padding-inline: var(--header-pad-x);
   }
 
-  /* === Staggered 4-Column Medal Grid (Lando Norris geometry + our tokens) === */
+  /* === Borderless Floating Gallery with 4-Speed Column Parallax === */
   .medal-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--grid-gutter);
-    row-gap: var(--grid-gutter);
-    padding-bottom: 72px;
+    column-gap: clamp(24px, 3vw, 48px);
+    row-gap: clamp(40px, 5vw, 76px);
+    padding-top: 24px;
+    padding-bottom: 140px;
   }
 
   .medal-card {
@@ -151,113 +75,59 @@ const {
     will-change: transform;
   }
 
-  .medal-card.is-staggered {
-    transform: translate3d(0, 64px, 0);
-  }
-
-  .medal-card__inner {
+  .medal-card__stage {
     position: relative;
     width: 100%;
-  }
-
-  .medal-card__frame-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 406.89 / 411;
+    aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 8%;
+    perspective: 900px;
+    cursor: pointer;
   }
 
-  .medal-card__svg-wrap {
+  .medal-card__aura {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .medal-card__svg-wrap.is-mobile {
-    display: none;
-  }
-
-  .medal-card__svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .medal-card__svg.is-base {
-    color: var(--color-border);
-    z-index: 2;
-  }
-
-  .medal-card__svg.is-overlay {
-    color: var(--color-accent);
-    z-index: 3;
+    inset: 4%;
+    border-radius: var(--radius-circle);
+    background: radial-gradient(circle, var(--color-accent-soft) 0%, transparent 66%);
     opacity: 0;
-    transition: opacity 0.65s var(--ease-ui);
+    transform: scale(0.78);
+    pointer-events: none;
+    transition:
+      opacity 0.55s var(--ease-ui),
+      transform 0.55s var(--ease-ui);
   }
 
-  .medal-card:hover .medal-card__svg.is-overlay {
-    opacity: 1;
+  .medal-card:hover .medal-card__aura {
+    opacity: 0.75;
+    transform: scale(1.08);
   }
 
-  .medal-card__media {
+  /* Pivot pinned right at the top loop of the ribbon for realistic dangling physics */
+  .medal-card__pendulum {
     position: relative;
     z-index: 1;
-    width: 72%;
-    height: 72%;
-    margin-bottom: 8%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 6%;
+    transform-style: preserve-3d;
+    will-change: transform;
   }
 
   .medal-card__img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.65s var(--ease-ui);
-    will-change: transform;
+    filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.85));
+    transition: filter 0.45s var(--ease-ui);
+    pointer-events: none;
+    user-select: none;
   }
 
   .medal-card:hover .medal-card__img {
-    transform: scale(1.09);
-  }
-
-  /* Bottom-right cutout label & year */
-  .medal-card__meta {
-    position: absolute;
-    inset: auto 0 0 auto;
-    height: 28px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    max-width: 44%;
-    padding-inline-end: 2px;
-  }
-
-  .medal-card__label {
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--color-fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .medal-card__year {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--color-accent);
-    flex-shrink: 0;
+    filter: drop-shadow(0 36px 48px rgba(0, 0, 0, 0.96));
   }
 
   @media (max-width: 1520px) {
@@ -269,11 +139,7 @@ const {
   @media (max-width: 991px) {
     .medal-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding-bottom: 48px;
-    }
-
-    .medal-card.is-staggered {
-      transform: translate3d(0, 40px, 0);
+      padding-bottom: 96px;
     }
   }
 
@@ -288,37 +154,17 @@ const {
       padding-bottom: var(--section-gap-mobile);
     }
 
-    .medal-card__svg-wrap.is-desktop {
-      display: none;
-    }
-
-    .medal-card__svg-wrap.is-mobile {
-      display: block;
-    }
-
-    .medal-card.is-staggered {
-      transform: translate3d(0, 28px, 0);
-    }
-
-    .medal-card__meta {
-      height: 20px;
-      gap: 4px;
-      max-width: 65%;
-    }
-
-    .medal-card__label,
-    .medal-card__year {
-      font-size: 10px;
+    .medal-grid {
+      column-gap: 16px;
+      row-gap: 28px;
+      padding-bottom: 64px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .medal-card.is-staggered {
-      transform: none;
-    }
-
-    .medal-card:hover .medal-card__img {
-      transform: none;
+    .medal-card,
+    .medal-card__pendulum {
+      transform: none !important;
     }
   }
 </style>
@@ -330,25 +176,129 @@ const {
   const cards = Array.from(section?.querySelectorAll<HTMLElement>('[data-medal-card]') ?? []);
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Subtle scroll-scrubbed stagger parallax on even-column cards (mirrors landonorris.com motion)
   if (section && cards.length > 0 && !prefersReducedMotion) {
-    const evenCards = cards.filter((c) => c.dataset.stagger === 'even');
-    const staggerDistance = window.innerWidth <= 576 ? 28 : window.innerWidth <= 991 ? 40 : 64;
+    // 1. Pronounced multi-speed column parallax so columns visibly glide past one another
+    const isTwoCol = window.innerWidth <= 991;
 
-    gsap.fromTo(
-      evenCards,
-      { y: staggerDistance },
-      {
-        y: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
-      }
-    );
+    if (isTwoCol) {
+      const col0 = cards.filter((c) => c.dataset.colMobile === '0');
+      const col1 = cards.filter((c) => c.dataset.colMobile === '1');
+
+      gsap.fromTo(
+        col0,
+        { y: 24 },
+        {
+          y: -32,
+          ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+        }
+      );
+
+      gsap.fromTo(
+        col1,
+        { y: 120 },
+        {
+          y: -90,
+          ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+        }
+      );
+    } else {
+      // 4 distinct column velocities (Col 0 slow -> Col 3 fastest)
+      const desktopSpeeds: Array<[number, number]> = [
+        [30, -35],
+        [170, -120],
+        [75, -65],
+        [230, -165],
+      ];
+
+      desktopSpeeds.forEach(([fromY, toY], colIndex) => {
+        const colCards = cards.filter((c) => Number(c.dataset.col) === colIndex);
+        if (colCards.length === 0) return;
+
+        gsap.fromTo(
+          colCards,
+          { y: fromY },
+          {
+            y: toY,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.75,
+            },
+          }
+        );
+      });
+    }
+
+    // 2. Physics-driven dangling pendulum swing when cursor brushes each medal
+    if (hasFinePointer) {
+      cards.forEach((card) => {
+        const stage = card.querySelector<HTMLElement>('[data-medal-stage]');
+        const pendulum = card.querySelector<HTMLElement>('[data-medal-pendulum]');
+        if (!stage || !pendulum) return;
+
+        let swingTl: gsap.core.Timeline | null = null;
+
+        stage.addEventListener('pointerenter', (e: PointerEvent) => {
+          const rect = stage.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          // Brushing in from the left kicks the medal right (+), from right kicks left (-)
+          const dir = relX < 0.5 ? 1 : -1;
+
+          swingTl?.kill();
+          gsap.killTweensOf(pendulum);
+
+          swingTl = gsap.timeline();
+          swingTl
+            .to(pendulum, {
+              rotation: dir * 13,
+              rotateY: dir * 14,
+              scale: 1.07,
+              duration: 0.22,
+              ease: 'power2.out',
+            })
+            .to(pendulum, {
+              rotation: -dir * 8.5,
+              rotateY: -dir * 9,
+              duration: 0.32,
+              ease: 'sine.inOut',
+            })
+            .to(pendulum, {
+              rotation: dir * 4.5,
+              rotateY: dir * 4,
+              duration: 0.34,
+              ease: 'sine.inOut',
+            })
+            .to(pendulum, {
+              rotation: -dir * 1.8,
+              rotateY: -dir * 1.5,
+              duration: 0.32,
+              ease: 'sine.inOut',
+            })
+            .to(pendulum, {
+              rotation: 0,
+              rotateY: 0,
+              duration: 0.35,
+              ease: 'sine.out',
+            });
+        });
+
+        stage.addEventListener('pointerleave', () => {
+          swingTl?.kill();
+          gsap.to(pendulum, {
+            rotation: 0,
+            rotateY: 0,
+            scale: 1,
+            duration: 1.05,
+            ease: 'elastic.out(1.05, 0.32)',
+          });
+        });
+      });
+    }
   }
 </script>

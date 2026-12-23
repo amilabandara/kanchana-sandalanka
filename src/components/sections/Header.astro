@@ -304,7 +304,7 @@ const mobileLinks: NavItem[] = [...primaryLinks, ctaLink];
   .site-header__item:focus-visible,
   .site-header__item.is-active,
   .site-header__item[aria-current='page'] {
-    color: var(--color-fg-inverse);
+    color: var(--color-fg-on-accent);
   }
 
   .site-header__item:hover::before,
@@ -519,13 +519,26 @@ const mobileLinks: NavItem[] = [...primaryLinks, ctaLink];
 
   if (header) {
     const SCROLL_THRESHOLD = 60;
+    const heroEl = document.querySelector<HTMLElement>('[data-hero-sequence]');
 
     const updateScrolledState = () => {
       const isDrawerOpen = drawer?.classList.contains('is-active') ?? false;
-      header.classList.toggle('is-scrolled', !isDrawerOpen && window.scrollY > SCROLL_THRESHOLD);
+      if (isDrawerOpen) {
+        header.classList.remove('is-scrolled');
+        return;
+      }
+
+      if (heroEl) {
+        const heroEndY = heroEl.offsetTop + heroEl.offsetHeight - window.innerHeight - 24;
+        const inHeroScrub = window.scrollY > SCROLL_THRESHOLD && window.scrollY < heroEndY;
+        header.classList.toggle('is-scrolled', inHeroScrub);
+      } else {
+        header.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD);
+      }
     };
 
     window.addEventListener('scroll', updateScrolledState, { passive: true });
+    window.addEventListener('resize', updateScrolledState, { passive: true });
     updateScrolledState();
   }
 

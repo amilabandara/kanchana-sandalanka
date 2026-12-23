@@ -12,7 +12,7 @@ export const portraitConfig: PortraitConfig = {
   eyebrow: '29 CAREER MEDALS',
   titleLine1: 'MEDALS &',
   titleLine2: 'ACHIEVEMENTS',
-  imageSrc: '/images/kanchana-medals-cutout.webp',
+  imageSrc: '/images/kanchana-sandalanka-sri-lanka-foil-fencer-portrait.webp',
   imageAlt:
-    'Kanchana Sandalanka wearing her 29 national and international athletics and fencing medals on a black blazer',
+    'Kanchana Sandalanka, Sri Lanka National Foil Fencer, full-body portrait in Sri Lanka fencing kit with foil and mask',
 };
