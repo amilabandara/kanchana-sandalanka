@@ -5,7 +5,9 @@ export interface Props {
   contactNote: string;
   columns: FooterColumn[];
   copyright: string;
-  credit?: string;
+  creditPrefix?: string;
+  creditName?: string;
+  creditHref?: string;
   wordmarkTop: string;
   wordmarkBottom: string;
 }
@@ -14,7 +16,9 @@ const {
   contactNote,
   columns,
   copyright,
-  credit,
+  creditPrefix,
+  creditName,
+  creditHref,
   wordmarkTop,
   wordmarkBottom,
 } = Astro.props;
@@ -42,12 +46,28 @@ const {
       </div>
     ))}
 
-    <div class="part-4 footer__spacer" aria-hidden="true"></div>
+    <div class="part-2 footer__spacer" aria-hidden="true"></div>
 
-    <div class="part-2 part-m-3 part-s-12 footer__meta">
+    <div class="part-4 part-m-12 footer__meta">
       <p class="footer__note">{contactNote}</p>
       <p class="footer__copy">{copyright}</p>
-      {credit && <p class="footer__credit">{credit}</p>}
+      {creditName && (
+        <p class="footer__credit">
+          {creditPrefix}
+          {creditHref ? (
+            <a
+              href={creditHref}
+              class="footer__credit-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {creditName}
+            </a>
+          ) : (
+            creditName
+          )}
+        </p>
+      )}
     </div>
   </div>
 
@@ -171,6 +191,22 @@ const {
     font-size: 13px;
     line-height: 1.4;
     color: var(--color-fg-muted);
+  }
+
+  .footer__credit-link {
+    display: inline-block;
+    color: var(--color-fg);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    padding-bottom: 1px;
+    transition: background-size var(--dur-wave) var(--ease-ui);
+  }
+
+  .footer__credit-link:hover,
+  .footer__credit-link:focus-visible {
+    background-size: 100% 1px;
   }
 
   /* === Giant Wordmark + 4 Animated Bottom Strips === */

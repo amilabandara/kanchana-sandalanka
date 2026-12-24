@@ -9,7 +9,7 @@ export interface PortraitConfig {
 
 export const portraitConfig: PortraitConfig = {
   sectionId: 'achievements-intro',
-  eyebrow: '29 CAREER MEDALS',
+  eyebrow: 'INTERNATIONAL TO LOCAL HONOURS',
   titleLine1: 'MEDALS &',
   titleLine2: 'ACHIEVEMENTS',
   imageSrc: '/images/kanchana-sandalanka-sri-lanka-foil-fencer-portrait.webp',

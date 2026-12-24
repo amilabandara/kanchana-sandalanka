@@ -19,7 +19,9 @@ export interface FooterConfig {
   columns: FooterColumn[];
   contactNote: string;
   copyright: string;
-  credit: string;
+  creditPrefix: string;
+  creditName: string;
+  creditHref: string;
   wordmarkTop: string;
   wordmarkBottom: string;
 }
@@ -60,7 +62,9 @@ export const footerConfig: FooterConfig = {
     },
   ],
   copyright: '© 2026 Kanchana Sandalanka',
-  credit: 'Built with ❤️ by Aspire Web Team',
+  creditPrefix: 'Built with ❤️ by ',
+  creditName: 'Aspire Web Team',
+  creditHref: 'https://aspirewebteam.com',
   wordmarkTop: 'KANCHANA',
   wordmarkBottom: 'SANDALANKA',
 };

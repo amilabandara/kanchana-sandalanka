@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#000000" stroke="#2a2a2a" stroke-width="2" />
+
+  <!-- Crimson foil blade + bell guard -->
+  <line x1="41" y1="24" x2="57" y2="12" stroke="#e6192e" stroke-width="3" stroke-linecap="round" />
+  <circle cx="40.5" cy="24.5" r="2.6" fill="#e6192e" />
+
+  <!-- Minimalist white lunging fencer silhouette -->
+  <circle cx="29" cy="17" r="5" fill="#ffffff" />
+  <path
+    d="M11 31 L22 25 L39 25"
+    stroke="#ffffff"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M27 25 L25 38 L14 51"
+    stroke="#ffffff"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M25 38 L39 39 L44 51"
+    stroke="#ffffff"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

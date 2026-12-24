@@ -64,10 +64,6 @@ const eras: HighlightEra[] = eraMetaList
                         />
                       </div>
                     </div>
-                    <p class="highlight-medal__caption">
-                      <span class="highlight-medal__title">{medal.title}</span>
-                      <span class="highlight-medal__tier">{medal.tier}</span>
-                    </p>
                   </article>
                 ))}
               </div>
@@ -342,31 +338,6 @@ const eras: HighlightEra[] = eraMetaList
 
   .highlight-medal:hover .highlight-medal__img {
     filter: drop-shadow(0 36px 48px rgba(0, 0, 0, 0.96));
-  }
-
-  .highlight-medal__caption {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    text-align: center;
-  }
-
-  .highlight-medal__title {
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.3;
-    color: var(--color-fg);
-  }
-
-  .highlight-medal__tier {
-    font-family: var(--font-body);
-    font-size: 11px;
-    line-height: 1.3;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-fg-muted);
   }
 
   /* Floating Back-to-Top Progress Ring (exact ranomi.nl/highlights spec) */

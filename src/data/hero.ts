@@ -56,7 +56,7 @@ export const heroConfig: HeroConfig = {
     },
     {
       title: 'TOUCH',
-      subtitle: '29 medals across track, marathon, and foil.',
+      subtitle: 'Honours earned across international, national, provincial, and local competition.',
       start: 0.91,
       end: 1.0,
     },

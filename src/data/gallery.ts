@@ -25,9 +25,9 @@ export const galleryConfig: GalleryConfig = {
   photos: [
     {
       id: 'medals-portrait',
-      caption: '29 MEDALS ACROSS THE YEARS',
+      caption: 'MEDALS ACROSS EVERY LEVEL',
       src: '/images/gallery/kanchana-sandalanka-29-medals-studio.webp',
-      alt: 'Kanchana Sandalanka smiling in a black blazer wearing her 29 career athletics and fencing medals',
+      alt: 'Kanchana Sandalanka smiling in a black blazer wearing her athletics and fencing medals',
       slot: 's1',
     },
     {
