@@ -87,14 +87,6 @@ export const biographyConfig: BiographyConfig = {
       highlight: 'bronze',
     },
     {
-      year: '2018',
-      championship: 'Bingiriya Inter GN Athletics Meet',
-      discipline: 'Athletics',
-      location: 'Sri Lanka',
-      result: 'Bronze Medal',
-      highlight: 'bronze',
-    },
-    {
       year: '2013',
       championship: 'Sri Lanka National Fencing Championship',
       discipline: 'Women’s Foil',
