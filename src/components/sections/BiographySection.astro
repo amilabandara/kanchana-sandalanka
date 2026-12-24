@@ -45,7 +45,7 @@ const {
 ---
 
 <section id={sectionId} class="section bio-section" data-bio-section aria-labelledby={`${sectionId}-heading`}>
-  <div class="bio-section__top">
+  <div class="bio-section__top" data-bio-top>
     {/* Chapter Display Banner (matches ACHIEVEMENTS & PHOTO GALLERY visual rhythm) */}
     <div class="bio-section__banner">
       <h2 id={`${sectionId}-heading`} class="bio-section__display" data-bio-display>
@@ -666,6 +666,23 @@ const {
   import { gsap } from '../../scripts/motion';
 
   const initBiography = () => {
+    // Allow tall biography content to scroll completely into view before sticking beneath the slide-over image
+    const bioTop = document.querySelector<HTMLElement>('[data-bio-top]');
+    if (bioTop) {
+      const syncBioStickyTop = () => {
+        if (window.innerWidth <= 834) {
+          bioTop.style.top = '';
+          return;
+        }
+        const overflow = Math.min(0, window.innerHeight - bioTop.offsetHeight);
+        bioTop.style.top = `${overflow}px`;
+      };
+      syncBioStickyTop();
+      window.addEventListener('resize', syncBioStickyTop, { passive: true });
+      window.addEventListener('load', syncBioStickyTop, { once: true });
+      document.fonts?.ready?.then(syncBioStickyTop);
+    }
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
