@@ -28,9 +28,10 @@ export const footerConfig: FooterConfig = {
     { text: 'Kanchana Sandalanka' },
     { text: 'Sri Lanka National Fencing Team', outline: true },
     { text: 'Foil Fencing' },
-    { text: 'Badulla to the Piste', outline: true },
-    { text: 'National Association of Fencing Sri Lanka' },
-    { text: 'Team Sri Lanka', outline: true },
+    { text: 'Colombo Marathon Gold', outline: true },
+    { text: 'Badulla to the Piste' },
+    { text: 'National Association of Fencing Sri Lanka', outline: true },
+    { text: 'Team Sri Lanka' },
   ],
   contactNote: 'For media or federation inquiries.',
   columns: [

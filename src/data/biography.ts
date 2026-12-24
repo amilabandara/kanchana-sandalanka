@@ -47,7 +47,7 @@ export const biographyConfig: BiographyConfig = {
     'Kanchana Sandalanka executing a foil lunge during a training bout in full fencing mask and white jacket',
   interludeCaption: 'QUIET PRACTICE — FOIL TRAINING',
   paragraphs: [
-    'Growing up in Badulla, Kanchana Sandalanka first found her footing on the athletics track—running 800m, 5,000m, and 10,000m races alongside relay teams and the 10th Colombo Marathon. Those early years taught her patience, discipline, and how much quiet preparation happens long before race day.',
+    'Growing up in Badulla, Kanchana Sandalanka first found her footing on the athletics track—running 800m, 5,000m, and 10,000m races alongside relay teams, and earning a gold medal at the 10th Colombo Marathon. Those early years taught her patience, discipline, and how much quiet preparation happens long before race day.',
     'When she later stepped onto the fencing piste, she started as a learner all over again. With the guidance of her coaches and teammates under the National Association of Fencing Sri Lanka, she worked her way through national foil championships—earning gold, silver, and bronze along the way—and had the honour of wearing Sri Lanka’s colours at the Senior Asian and South Asian Fencing Championships.',
     'For Kanchana, every bout is still a chance to keep learning, support the next generation of Sri Lankan fencers, and represent her home town and country with respect.',
   ],
