@@ -53,7 +53,7 @@ export const medalsConfig: MedalsConfig = {
     {
       year: '2010',
       category: 'Distance Athletics',
-      headline: '10th Colombo Marathon — Gold Medal',
+      headline: '10th Colombo Marathon (42km) — Gold Medal',
     },
     {
       year: '2012',
@@ -104,7 +104,7 @@ export const medalsConfig: MedalsConfig = {
     },
     {
       id: 'colombo-marathon-2010-gold',
-      title: 'Marathon Gold',
+      title: '42km Marathon Gold',
       event: '10th Colombo Marathon (International)',
       year: '2010',
       tier: 'gold',

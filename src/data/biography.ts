@@ -48,7 +48,7 @@ export const biographyConfig: BiographyConfig = {
     'Kanchana Sandalanka executing a foil lunge during a training bout in full fencing mask and white jacket',
   interludeCaption: 'QUIET PRACTICE — FOIL TRAINING',
   paragraphs: [
-    'Growing up in Badulla, Kanchana Sandalanka first found her footing on the athletics track—running 800m, 5,000m, and 10,000m races alongside relay teams, and earning a gold medal at the 10th Colombo Marathon. Those early years taught her patience, discipline, and how much quiet preparation happens long before race day.',
+    'Growing up in Badulla, Kanchana Sandalanka first found her footing on the athletics track—running 800m, 5,000m, and 10,000m races alongside relay teams, and earning a gold medal at the 10th Colombo Marathon (42km). Those early years taught her patience, discipline, and how much quiet preparation happens long before race day.',
     'When she later stepped onto the fencing piste, she started as a learner all over again. With the guidance of her coaches and teammates under the National Association of Fencing Sri Lanka, she earned national gold and silver medals in 2012–2013. After a long spell away from competition due to injury, she worked her way back to training, returned to the national senior podium in 2025, and had the honour of wearing Sri Lanka’s colours at the Senior Asian and South Asian Fencing Championships.',
     'For Kanchana, every bout is still a chance to keep learning, support the next generation of Sri Lankan fencers, and represent her home town and country with respect.',
   ],
@@ -123,7 +123,7 @@ export const biographyConfig: BiographyConfig = {
     {
       year: '2010',
       championship: '10th Colombo Marathon',
-      discipline: 'Long-Distance Running',
+      discipline: '42km Full Marathon',
       location: 'Colombo, Sri Lanka',
       result: 'Gold Medal',
       highlight: 'gold',

@@ -19,6 +19,7 @@ export interface FooterConfig {
   columns: FooterColumn[];
   contactNote: string;
   copyright: string;
+  credit: string;
   wordmarkTop: string;
   wordmarkBottom: string;
 }
@@ -28,7 +29,7 @@ export const footerConfig: FooterConfig = {
     { text: 'Kanchana Sandalanka' },
     { text: 'Sri Lanka National Fencing Team', outline: true },
     { text: 'Foil Fencing' },
-    { text: 'Colombo Marathon Gold', outline: true },
+    { text: '42km Colombo Marathon Gold', outline: true },
     { text: 'Badulla to the Piste' },
     { text: 'National Association of Fencing Sri Lanka', outline: true },
     { text: 'Team Sri Lanka' },
@@ -59,6 +60,7 @@ export const footerConfig: FooterConfig = {
     },
   ],
   copyright: '© 2026 Kanchana Sandalanka',
+  credit: 'Built with ❤️ by Aspire Web Team',
   wordmarkTop: 'KANCHANA',
   wordmarkBottom: 'SANDALANKA',
 };

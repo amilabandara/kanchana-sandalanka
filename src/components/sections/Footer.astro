@@ -5,6 +5,7 @@ export interface Props {
   contactNote: string;
   columns: FooterColumn[];
   copyright: string;
+  credit?: string;
   wordmarkTop: string;
   wordmarkBottom: string;
 }
@@ -13,6 +14,7 @@ const {
   contactNote,
   columns,
   copyright,
+  credit,
   wordmarkTop,
   wordmarkBottom,
 } = Astro.props;
@@ -45,6 +47,7 @@ const {
     <div class="part-2 part-m-3 part-s-12 footer__meta">
       <p class="footer__note">{contactNote}</p>
       <p class="footer__copy">{copyright}</p>
+      {credit && <p class="footer__credit">{credit}</p>}
     </div>
   </div>
 
@@ -162,6 +165,12 @@ const {
     font-size: 16px;
     line-height: 1.4;
     color: var(--color-fg);
+  }
+
+  .footer__credit {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
   }
 
   /* === Giant Wordmark + 4 Animated Bottom Strips === */

@@ -31,15 +31,17 @@ const eras: HighlightEra[] = eraMetaList
       <div class="highlights">
         {eras.map((era) => (
           <div class:list={['highlight', { 'highlight--hiatus': era.isHiatus }]} data-highlight-item>
-            {!era.isHiatus && (
+            {era.isHiatus ? (
+              <span class="highlight__hiatus-year">
+                <span>{era.year}</span>
+              </span>
+            ) : (
               <span class="highlight__year">
                 <span>{era.year}</span>
               </span>
             )}
 
-            <p class="highlight__category">
-              {era.isHiatus ? `${era.year} — ${era.category}` : era.category}
-            </p>
+            <p class="highlight__category">{era.category}</p>
             <h3 class="highlight__headline">{era.headline}</h3>
 
             {era.note && <p class="highlight__note">{era.note}</p>}
@@ -124,7 +126,30 @@ const eras: HighlightEra[] = eraMetaList
   }
 
   .highlight--hiatus {
-    padding-bottom: 140px;
+    padding-bottom: 240px;
+  }
+
+  .highlight__hiatus-year {
+    position: sticky;
+    top: 44%;
+    left: 0;
+    display: block;
+    height: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+
+  .highlight__hiatus-year span {
+    display: block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(100%);
+    margin-left: -164px;
+    white-space: nowrap;
   }
 
   /* Continuous 1px vertical white rail (exact ranomi.nl/highlights spec) */
@@ -188,7 +213,7 @@ const eras: HighlightEra[] = eraMetaList
   }
 
   /* Staggered -into-view reveal matching ranomi.nl/highlights */
-  .highlight > *:not(.highlight__year) {
+  .highlight > *:not(.highlight__year):not(.highlight__hiatus-year) {
     opacity: 0;
     transform: translateY(40px);
     transition:
@@ -196,19 +221,19 @@ const eras: HighlightEra[] = eraMetaList
       transform var(--dur-wave) var(--ease-ui);
   }
 
-  .highlight > *:not(.highlight__year):nth-child(2) {
+  .highlight > *:not(.highlight__year):not(.highlight__hiatus-year):nth-child(2) {
     transition-delay: 0s;
   }
 
-  .highlight > *:not(.highlight__year):nth-child(3) {
+  .highlight > *:not(.highlight__year):not(.highlight__hiatus-year):nth-child(3) {
     transition-delay: 0.2s;
   }
 
-  .highlight > *:not(.highlight__year):nth-child(4) {
+  .highlight > *:not(.highlight__year):not(.highlight__hiatus-year):nth-child(4) {
     transition-delay: 0.4s;
   }
 
-  .highlight.-into-view > *:not(.highlight__year) {
+  .highlight.-into-view > *:not(.highlight__year):not(.highlight__hiatus-year) {
     opacity: 1;
     transform: translateY(0);
   }
@@ -439,7 +464,15 @@ const eras: HighlightEra[] = eraMetaList
     }
 
     .highlight--hiatus {
-      padding-bottom: 9vw;
+      padding-bottom: 16vw;
+    }
+
+    .highlight__hiatus-year {
+      font-size: max(20px, 1.85vw);
+    }
+
+    .highlight__hiatus-year span {
+      margin-left: calc(-7.8947vw - 36px);
     }
 
     .highlight__year {
@@ -497,6 +530,14 @@ const eras: HighlightEra[] = eraMetaList
       margin-left: -48px;
     }
 
+    .highlight__hiatus-year {
+      font-size: 20px;
+    }
+
+    .highlight__hiatus-year span {
+      margin-left: -112px;
+    }
+
     .highlight__category {
       font-size: 16px;
       width: 400px;
@@ -548,6 +589,20 @@ const eras: HighlightEra[] = eraMetaList
 
     .highlight--hiatus {
       padding-bottom: 72px;
+    }
+
+    .highlight__hiatus-year {
+      position: relative;
+      top: 0;
+      height: auto;
+      margin-bottom: 18px;
+      font-size: 28px;
+    }
+
+    .highlight__hiatus-year span {
+      margin-left: 0;
+      writing-mode: horizontal-tb;
+      transform: none;
     }
 
     .highlight__year {

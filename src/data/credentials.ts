@@ -41,7 +41,7 @@ export const credentialsConfig: CredentialsConfig = {
     {
       id: 'colombo-marathon',
       code: 'COLOMBO MARATHON',
-      name: '10th Edition · Distance Athletics',
+      name: '10th Edition · 42km Full Marathon',
     },
   ],
 };
