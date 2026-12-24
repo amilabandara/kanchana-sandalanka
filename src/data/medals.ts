@@ -76,6 +76,7 @@ export const medalsConfig: MedalsConfig = {
       year: '2025',
       category: 'Senior National Fencing',
       headline: 'Sri Lanka Senior Foil — Bronze Medal',
+      note: 'Comeback after 12 years away due to injury.',
     },
   ],
   medals: [
