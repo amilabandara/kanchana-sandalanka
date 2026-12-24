@@ -31,11 +31,15 @@ const eras: HighlightEra[] = eraMetaList
       <div class="highlights">
         {eras.map((era) => (
           <div class:list={['highlight', { 'highlight--hiatus': era.isHiatus }]} data-highlight-item>
-            <span class="highlight__year">
-              <span>{era.year}</span>
-            </span>
+            {!era.isHiatus && (
+              <span class="highlight__year">
+                <span>{era.year}</span>
+              </span>
+            )}
 
-            <p class="highlight__category">{era.category}</p>
+            <p class="highlight__category">
+              {era.isHiatus ? `${era.year} — ${era.category}` : era.category}
+            </p>
             <h3 class="highlight__headline">{era.headline}</h3>
 
             {era.note && <p class="highlight__note">{era.note}</p>}
@@ -228,11 +232,6 @@ const eras: HighlightEra[] = eraMetaList
     width: 585px;
     max-width: 100%;
     margin-top: 24px;
-  }
-
-  .highlight--hiatus .highlight__year {
-    font-size: 38px;
-    color: var(--color-fg-muted);
   }
 
   .highlight--hiatus .highlight__headline {
@@ -443,10 +442,6 @@ const eras: HighlightEra[] = eraMetaList
       padding-bottom: 9vw;
     }
 
-    .highlight--hiatus .highlight__year {
-      font-size: 2.5vw;
-    }
-
     .highlight__year {
       font-size: 5.2632vw;
     }
@@ -553,10 +548,6 @@ const eras: HighlightEra[] = eraMetaList
 
     .highlight--hiatus {
       padding-bottom: 72px;
-    }
-
-    .highlight--hiatus .highlight__year {
-      font-size: 28px;
     }
 
     .highlight__year {
