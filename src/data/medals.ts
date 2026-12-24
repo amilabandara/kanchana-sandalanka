@@ -17,6 +17,8 @@ export interface MedalEraMeta {
   year: string;
   category: string;
   headline: string;
+  note?: string;
+  isHiatus?: boolean;
 }
 
 export interface MedalsConfig {
@@ -62,6 +64,13 @@ export const medalsConfig: MedalsConfig = {
       year: '2013',
       category: 'National Foil Fencing',
       headline: 'Sri Lanka National Foil — Silver Medal',
+    },
+    {
+      year: '2014–2024',
+      category: 'Injury & Recovery',
+      headline: 'Away from competition due to injury',
+      note: 'Stepped back from competitive events to focus on recovery before gradually returning to training.',
+      isHiatus: true,
     },
     {
       year: '2025',

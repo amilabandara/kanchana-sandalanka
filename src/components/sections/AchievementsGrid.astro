@@ -22,7 +22,7 @@ const eras: HighlightEra[] = eraMetaList
     ...era,
     medals: medals.filter((m) => m.year === era.year),
   }))
-  .filter((era) => era.medals.length > 0);
+  .filter((era) => era.medals.length > 0 || era.isHiatus);
 ---
 
 <section id={sectionId} class="section highlights-section" data-highlights-section aria-label="Career Medals Highlights Timeline">
@@ -30,7 +30,7 @@ const eras: HighlightEra[] = eraMetaList
     <div class="part-12">
       <div class="highlights">
         {eras.map((era) => (
-          <div class="highlight" data-highlight-item>
+          <div class:list={['highlight', { 'highlight--hiatus': era.isHiatus }]} data-highlight-item>
             <span class="highlight__year">
               <span>{era.year}</span>
             </span>
@@ -38,30 +38,34 @@ const eras: HighlightEra[] = eraMetaList
             <p class="highlight__category">{era.category}</p>
             <h3 class="highlight__headline">{era.headline}</h3>
 
-            <div class="highlight__layout" role="list">
-              {era.medals.map((medal) => (
-                <article role="listitem" class="highlight-medal" data-highlight-medal>
-                  <div class="highlight-medal__stage" data-medal-stage>
-                    <span class="highlight-medal__aura" aria-hidden="true"></span>
-                    <div class="highlight-medal__pendulum" data-medal-pendulum>
-                      <img
-                        src={medal.image}
-                        alt={medal.alt}
-                        width="640"
-                        height="640"
-                        loading="lazy"
-                        decoding="async"
-                        class="highlight-medal__img"
-                      />
+            {era.note && <p class="highlight__note">{era.note}</p>}
+
+            {era.medals.length > 0 && (
+              <div class="highlight__layout" role="list">
+                {era.medals.map((medal) => (
+                  <article role="listitem" class="highlight-medal" data-highlight-medal>
+                    <div class="highlight-medal__stage" data-medal-stage>
+                      <span class="highlight-medal__aura" aria-hidden="true"></span>
+                      <div class="highlight-medal__pendulum" data-medal-pendulum>
+                        <img
+                          src={medal.image}
+                          alt={medal.alt}
+                          width="640"
+                          height="640"
+                          loading="lazy"
+                          decoding="async"
+                          class="highlight-medal__img"
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <p class="highlight-medal__caption">
-                    <span class="highlight-medal__title">{medal.title}</span>
-                    <span class="highlight-medal__tier">{medal.tier}</span>
-                  </p>
-                </article>
-              ))}
-            </div>
+                    <p class="highlight-medal__caption">
+                      <span class="highlight-medal__title">{medal.title}</span>
+                      <span class="highlight-medal__tier">{medal.tier}</span>
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -115,6 +119,10 @@ const eras: HighlightEra[] = eraMetaList
     padding-bottom: 64px;
   }
 
+  .highlight--hiatus {
+    padding-bottom: 140px;
+  }
+
   /* Continuous 1px vertical white rail (exact ranomi.nl/highlights spec) */
   .highlight::before {
     content: '';
@@ -124,6 +132,12 @@ const eras: HighlightEra[] = eraMetaList
     width: 1px;
     height: 100%;
     background-color: var(--color-fg);
+  }
+
+  .highlight--hiatus::before {
+    background-color: transparent;
+    border-left: 1px dashed var(--color-accent);
+    opacity: 0.7;
   }
 
   .highlight:last-child::before {
@@ -141,6 +155,10 @@ const eras: HighlightEra[] = eraMetaList
     height: 16px;
     border-radius: var(--radius-circle);
     background-color: var(--color-fg);
+  }
+
+  .highlight--hiatus::after {
+    background-color: var(--color-accent);
   }
 
   /* Sticky vertical rotated year riding alongside the rail */
@@ -210,6 +228,25 @@ const eras: HighlightEra[] = eraMetaList
     width: 585px;
     max-width: 100%;
     margin-top: 24px;
+  }
+
+  .highlight--hiatus .highlight__year {
+    font-size: 38px;
+    color: var(--color-fg-muted);
+  }
+
+  .highlight--hiatus .highlight__headline {
+    color: var(--color-fg-muted);
+    font-style: italic;
+  }
+
+  .highlight__note {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-fg-muted);
+    max-width: 46ch;
+    margin-top: 14px;
   }
 
   /* Right-aligned editorial medal spread (uniform size, no parallax, dangling hover) */
@@ -402,6 +439,14 @@ const eras: HighlightEra[] = eraMetaList
       height: 19.7368vw;
     }
 
+    .highlight--hiatus {
+      padding-bottom: 9vw;
+    }
+
+    .highlight--hiatus .highlight__year {
+      font-size: 2.5vw;
+    }
+
     .highlight__year {
       font-size: 5.2632vw;
     }
@@ -504,6 +549,14 @@ const eras: HighlightEra[] = eraMetaList
 
     .highlight:last-child::before {
       height: 240px;
+    }
+
+    .highlight--hiatus {
+      padding-bottom: 72px;
+    }
+
+    .highlight--hiatus .highlight__year {
+      font-size: 28px;
     }
 
     .highlight__year {
