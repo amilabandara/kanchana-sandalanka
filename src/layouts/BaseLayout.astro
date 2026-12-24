@@ -25,6 +25,7 @@ const {
 const siteOrigin = siteConfig.seo.origin.replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+const gaMeasurementId = siteConfig.seo.gaMeasurementId;
 
 const profileSchema = {
   '@context': 'https://schema.org',
@@ -107,6 +108,25 @@ const profileSchema = {
     )}
     {preloadMobileImage && (
       <link rel="preload" as="image" href={preloadMobileImage} media="(max-width: 834px)" fetchpriority="high" />
+    )}
+
+    {/* Google Analytics (GA4) */}
+    {gaMeasurementId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+        />
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaMeasurementId);
+        </script>
+      </>
     )}
   </head>
   <body>

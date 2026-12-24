@@ -19,6 +19,7 @@ export interface SiteConfig {
     description: string;
     ogImage: string;
     sameAs: string[];
+    gaMeasurementId?: string;
   };
   navigation: {
     primary: NavItem[];
@@ -48,6 +49,7 @@ export const siteConfig: SiteConfig = {
       'Official website of Kanchana Sandalanka — 3x Sri Lanka National Fencing medalist (Gold, Silver, Bronze), Team Sri Lanka international foil fencer, and former distance runner from Badulla.',
     ogImage: '/images/gallery/team-sri-lanka-asian-fencing-championships-new-delhi.webp',
     sameAs: ['https://fie.org/athletes/69943'],
+    gaMeasurementId: 'G-2G2FKQZFJ3',
   },
   navigation: {
     primary: [
